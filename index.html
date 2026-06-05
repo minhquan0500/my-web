@@ -1,0 +1,1010 @@
+xml:Sơ Đồ Tư Duy Điện Toán Đám Mây:index.html
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sơ Đồ Tư Duy Điện Toán Đám Mây Toàn Diện</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tuỳ biến thanh cuộn cho giao diện hiện đại */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.6);
+    }
+    /* Chống chọn chữ khi kéo thả sơ đồ */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    /* Hiệu ứng chuyển động mượt cho Canvas */
+    #mindmap-canvas {
+      transition: transform 0.05s ease-out;
+    }
+    /* Grid nền phụ cho cảm giác không gian 3D */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+    }
+    .dark .bg-grid {
+      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.15) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans overflow-hidden h-screen w-screen flex flex-col no-select bg-grid">
+
+  <!-- Thanh tiêu đề điều khiển phía trên -->
+  <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md flex items-center justify-between px-6 z-10 shrink-0">
+    <div class="flex items-center space-x-3">
+      <div class="p-2 bg-indigo-600 rounded-lg text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold tracking-wide">CLOUD COMPUTING</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Sơ Đồ Tư Duy Tương Tác & Tài Liệu Ôn Tập Toàn Diện</p>
+      </div>
+    </div>
+
+    <!-- Thanh tìm kiếm & Các nút chức năng nhanh -->
+    <div class="flex items-center space-x-4">
+      <div class="relative w-64">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </span>
+        <input type="text" id="search-input" placeholder="Tìm kiếm kiến thức..." class="w-full pl-10 pr-4 py-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-200">
+      </div>
+
+      <button id="btn-expand-all" title="Mở rộng tất cả" class="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors duration-150">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+      </button>
+
+      <button id="btn-collapse-all" title="Thu gọn tất cả" class="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors duration-150">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121 12H4" />
+        </svg>
+      </button>
+
+      <button id="btn-theme-toggle" title="Chuyển đổi giao diện" class="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors duration-150">
+        <!-- Sun Icon -->
+        <svg id="theme-sun" class="h-5 w-5 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <!-- Moon Icon -->
+        <svg id="theme-moon" class="h-5 w-5 block dark:hidden text-indigo-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Khung nội dung chính -->
+  <main class="flex-1 flex overflow-hidden relative">
+
+    <!-- Khu vực hiển thị Sơ đồ (Canvas chính) -->
+    <div id="mindmap-container" class="flex-1 h-full overflow-hidden relative cursor-grab active:cursor-grabbing">
+      
+      <!-- Lớp SVG vẽ đường kết nối mềm dẻo -->
+      <svg id="connections-svg" class="absolute inset-0 pointer-events-none w-full h-full z-0"></svg>
+      
+      <!-- Canvas chứa các node thực tế -->
+      <div id="mindmap-canvas" class="absolute origin-center w-full h-full z-5">
+        <!-- Các node sẽ được kết xuất động bằng JavaScript -->
+      </div>
+
+      <!-- Điều khiển Zoom & Reset góc nhìn -->
+      <div class="absolute bottom-6 left-6 flex flex-col space-y-2 z-10">
+        <button id="btn-zoom-in" class="w-10 h-10 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <span class="text-xl font-bold">+</span>
+        </button>
+        <button id="btn-zoom-out" class="w-10 h-10 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <span class="text-xl font-bold">-</span>
+        </button>
+        <button id="btn-zoom-reset" class="w-10 h-10 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="Căn giữa">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Chú giải phân loại màu sắc -->
+      <div class="absolute bottom-6 right-6 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 p-3 rounded-lg shadow-lg text-xs space-y-1.5 z-10 max-w-xs">
+        <div class="font-bold border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">CHÚ GIẢI PHÂN LOẠI</div>
+        <div class="flex items-center space-x-2">
+          <span class="w-3 h-3 bg-red-500 rounded-full block"></span>
+          <span>Gốc / Trung Tâm</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-3 h-3 bg-orange-500 rounded-full block"></span>
+          <span>Phần I: Khái Niệm & Động Lực</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-3 h-3 bg-green-500 rounded-full block"></span>
+          <span>Phần II: Hạ Tầng & Ảo Hóa</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-3 h-3 bg-cyan-500 rounded-full block"></span>
+          <span>Phần III: Tự Động Hóa & Điều Phối</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-3 h-3 bg-purple-500 rounded-full block"></span>
+          <span>Phần IV: Mô Hình Lập Trình</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-3 h-3 bg-amber-500 rounded-full block"></span>
+          <span>Phần V: Các Khía Cạnh Khác</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bảng thông tin chi tiết bên phải -->
+    <div id="details-panel" class="w-[450px] border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 h-full overflow-y-auto flex flex-col z-10 shadow-2xl transition-transform duration-300 transform translate-x-0">
+      
+      <!-- Tiêu đề Panel chi tiết -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between sticky top-0 backdrop-blur-md">
+        <div class="flex items-center space-x-2 text-indigo-600 dark:text-indigo-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="font-bold tracking-wide">CHI TIẾT KIẾN THỨC</span>
+        </div>
+        <button id="btn-close-panel" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Nội dung động được nạp khi click vào node -->
+      <div id="details-content" class="p-6 space-y-6 flex-1">
+        <!-- Mặc định khi chưa chọn gì -->
+        <div class="text-center py-16 text-slate-400 dark:text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4 stroke-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+          </svg>
+          <p class="font-medium text-sm">Nhấp vào một nút bất kỳ trên sơ đồ để xem thông tin chi tiết, phân tích ưu nhược điểm và bộ câu hỏi ôn tập tương ứng.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Thông báo tuỳ chỉnh dạng Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white px-4 py-2 rounded-full text-xs shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-50 flex items-center space-x-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span id="toast-text">Thông báo mặc định</span>
+  </div>
+
+  <!-- Nạp dữ liệu cấu trúc Sơ đồ tư duy dạng JSON -->
+  <script>
+    const mindmapData = {
+      id: "root",
+      label: "ĐIỆN TOÁN ĐÁM MÂY",
+      category: "root",
+      detail: "Điện toán đám mây là mô hình dịch chuyển CNTT từ dạng 'sản phẩm' sang dạng 'dịch vụ'. Ở đó, tài nguyên tính toán, lưu trữ, mạng và phần mềm được ảo hóa, cấp phát động và quản lý một cách tập trung, giúp người dùng thuê theo nhu cầu và trả tiền dựa trên mức sử dụng thực tế (Pay-per-use).",
+      bulletPoints: [
+        "Ảo hoá tài nguyên làm trọng tâm để phân tách vật lý và logic.",
+        "Mô hình dịch vụ phân tầng linh hoạt: IaaS, PaaS, SaaS, DaaS.",
+        "Nền tảng hạ tầng trung tâm dữ liệu hiện đại, tối ưu công suất và năng lượng.",
+        "Tính co giãn nhanh chóng (Elasticity) giúp giải quyết nhu cầu cao điểm tức thời.",
+        "Quản lý theo mô hình hướng sự kiện và kiểm soát vòng lặp tự động đóng vai trò sống còn."
+      ],
+      examQuestion: "Đặc trưng cốt lõi giúp phân biệt Điện toán đám mây với mô hình mua sắm phần cứng truyền thống là gì?",
+      examAnswer: "Đó là tính chất 'Co giãn nhanh chóng' (Elasticity) kết hợp với mô hình 'thanh toán theo mức sử dụng' (Pay-per-use). Doanh nghiệp không cần đầu tư vốn phần cứng lớn ban đầu (CAPEX), mà chuyển toàn bộ chi phí hạ tầng thành chi phí vận hành biến động (OPEX), tự động co giãn theo lưu lượng truy cập thực tế.",
+      children: [
+        {
+          id: "part1",
+          label: "Phần I: Khái Niệm & Động Lực",
+          category: "part1",
+          detail: "Khám phá nguồn gốc công nghệ, những rào cản vật lý đã buộc ngành công nghiệp chip thay đổi cấu trúc, và các mô hình dịch vụ cùng các loại hình đám mây đầu tiên.",
+          bulletPoints: [
+            "Bức tường năng lượng (Power Wall) buộc CPU dịch chuyển sang kiến trúc đa nhân (Multicore).",
+            "Máy chủ đám mây ảo hóa giúp tối ưu hóa tài nguyên phần cứng trống.",
+            "Phân tầng IaaS, PaaS, SaaS và DaaS định hình rõ ràng quyền kiểm soát của khách hàng.",
+            "Sự dịch chuyển từ Mainframe tập trung sang phân tán (PC, Cluster) rồi quay lại tập trung hóa hiện đại."
+          ],
+          examQuestion: "Tại sao nói 'Bức tường năng lượng' là động lực gián tiếp thúc đẩy sự ra đời của điện toán đám mây?",
+          examAnswer: "Vì 'Bức tường năng lượng' khiến tốc độ xung nhịp CPU không thể tăng cao hơn mà không làm cháy chip. Để tăng năng lực tính toán, các nhà sản xuất phải chuyển sang chip đa lõi, thúc đẩy tính toán song song. Khi số lượng máy chủ đa lõi bùng nổ, việc dùng chung và quản lý thông qua ảo hóa đám mây trở thành giải pháp tối ưu chi phí hiệu quả nhất.",
+          children: [
+            {
+              id: "ch1",
+              label: "Chương 1: Động Lực Của Đám Mây",
+              category: "part1",
+              detail: "Phân tích lịch sử CNTT từ tập trung sang phân tán và xu hướng quay trở lại mô hình tập trung hóa cao độ của các Data Center khổng lồ ngày nay.",
+              bulletPoints: [
+                "CPU đa nhân (Multicore) giải quyết vấn đề giới hạn nhiệt độ của chip xử lý.",
+                "Hệ thống phân tán Cluster sử dụng thiết bị thương mại giá rẻ (commodity servers) để đạt hiệu năng siêu máy tính với giá rẻ.",
+                "Bộ cân bằng tải (Load Balancer) đóng vai trò chia tách luồng yêu cầu đến hàng ngàn máy chủ song song.",
+                "Sự xuất hiện của Web Services cho phép giao tiếp phi trạng thái."
+              ],
+              examQuestion: "Sự khác biệt căn bản giữa một cụm máy tính (Cluster) truyền thống và hệ thống Máy chủ cân bằng tải trong xử lý Web?",
+              examAnswer: "Cụm máy tính Cluster truyền thống cho phép nhiều máy chủ phối hợp xử lý một tác vụ tính toán duy nhất (Ví dụ: tính toán khoa học). Ngược lại, hệ thống cân bằng tải Web chia tách hàng triệu yêu cầu độc lập đồng thời đến các máy chủ xử lý riêng rẽ, các yêu cầu này hầu như không liên quan đến nhau."
+            },
+            {
+              id: "ch2",
+              label: "Chương 2: Tính Toán Co Giãn & Dịch Vụ",
+              category: "part1",
+              detail: "Phân tích tính chất co giãn động và chi tiết các mô hình dịch vụ đám mây phổ biến hiện nay: IaaS, PaaS, SaaS và trường hợp đặc biệt DaaS.",
+              bulletPoints: [
+                "Tính toán co giãn (Elastic Computing) giúp tự động co giãn về không (scale to zero) khi rảnh và mở rộng không giới hạn.",
+                "IaaS cung cấp đĩa cứng khối (Block storage), mạng ảo và VM. Khách hàng cài HĐH riêng.",
+                "PaaS cung cấp sẵn nền tảng lập trình (JDK, Python runtime, Database) giúp lập trình viên không cần quản trị máy chủ.",
+                "SaaS cung cấp phần mềm thành phẩm chạy trên trình duyệt (Thin client), giải quyết triệt để vấn đề đồng bộ dữ liệu."
+              ],
+              examQuestion: "Trình bày sự khác biệt về trách nhiệm quản trị giữa IaaS và PaaS?",
+              examAnswer: "Trong IaaS, khách hàng chịu trách nhiệm quản trị từ hệ điều hành, cài đặt thư viện phần mềm, cấu hình mạng và cài đặt ứng dụng. Trong PaaS, nhà cung cấp quản trị toàn bộ hệ điều hành, phần cứng và hạ tầng mạng; khách hàng chỉ tập trung viết mã nguồn ứng dụng và cấu hình logic ứng dụng."
+            },
+            {
+              id: "ch3",
+              label: "Chương 3: Phân Loại & Khóa Nhà Cung Cấp",
+              category: "part1",
+              detail: "Tìm hiểu cách phân loại đám mây (Private, Public, Hybrid, Multi-cloud) và rủi ro bị phụ thuộc hoàn toàn vào một nhà cung cấp (Vendor Lock-in).",
+              bulletPoints: [
+                "Private Cloud: Đám mây vận hành nội bộ, bảo vệ tối đa dữ liệu nhạy cảm hoặc tuân thủ pháp lý.",
+                "Public Cloud: Tận dụng tối đa kinh tế quy mô (Economy of scale) và hạ tầng siêu cấp từ các Hyperscalers.",
+                "Hybrid Cloud: Kết hợp Private và Public, sử dụng đám mây công cộng khi quá tải cục bộ (Cloud bursting).",
+                "Vendor Lock-in: Sử dụng các dịch vụ đặc thù khiến doanh nghiệp khó chuyển đổi đám mây vì chi phí di trú quá lớn."
+              ],
+              examQuestion: "Khi nào một doanh nghiệp nên lựa chọn Hybrid Cloud thay vì chuyển dịch toàn bộ lên Public Cloud?",
+              examAnswer: "Doanh nghiệp nên chọn Hybrid Cloud khi có các dữ liệu cực kỳ nhạy cảm cần tuân thủ nghiêm ngặt các quy định pháp lý hoặc bảo mật nội bộ (giữ lại ở Private Cloud), trong khi vẫn muốn tận dụng năng lực tính toán cực lớn và co giãn linh hoạt của Public Cloud để xử lý các ứng dụng công cộng hoặc các tác vụ tính toán đỉnh điểm."
+            }
+          ]
+        },
+        {
+          id: "part2",
+          label: "Phần II: Hạ Tầng & Ảo Hóa",
+          category: "part2",
+          detail: "Tìm hiểu sâu về cấu trúc vật lý của Data Center hiện đại và 2 công nghệ ảo hóa cốt lõi: Ảo hóa cấp độ phần cứng (Hypervisor/VM) và ảo hóa cấp độ HĐH (Container/Docker).",
+          bulletPoints: [
+            "Pod vật lý giúp trung tâm dữ liệu chuẩn hóa lắp đặt và mở rộng quy mô dễ dàng.",
+            "Tách biệt ảo hóa toàn phần (Full Virtualization) và cận ảo hóa (Para-virtualization).",
+            "Công nghệ Container dựa trên Linux Namespaces giúp cô lập tài nguyên mà không tốn tài nguyên chạy HĐH phụ.",
+            "Các giải pháp lưu trữ ảo hóa (NAS, SAN, HCI, Object Storage) và định tuyến mạng ảo hóa dựa trên phần mềm (SDN)."
+          ],
+          examQuestion: "Tại sao công nghệ Container lại mang lại hiệu năng cao hơn và thời gian khởi động nhanh hơn đáng kể so với Máy ảo (VM)?",
+          examAnswer: "Vì các Container dùng chung nhân hệ điều hành (Kernel) của máy chủ vật lý, chỉ cô lập các tài nguyên ở cấp độ tiến trình bằng Linux Namespaces và cgroups. Trong khi đó, mỗi máy ảo VM bắt buộc phải chạy một hệ điều hành khách (Guest OS) riêng biệt, tiêu tốn lượng lớn RAM, CPU cho các tác vụ nền hệ thống và mất thời gian khởi động (Boot) nhân HĐH khách."
+          ,children: [
+            {
+              id: "ch4",
+              label: "Chương 4: Hạ Tầng Trung Tâm Dữ Liệu",
+              category: "part2",
+              detail: "Khám phá cấu trúc vật lý của trung tâm dữ liệu hiện đại, hệ thống phân phối nguồn, các phương pháp làm mát sáng tạo và kiến trúc mạng Leaf-Spine.",
+              bulletPoints: [
+                "Pod vật lý chứa từ 12-16 tủ rack tích hợp sẵn nguồn PDU để lắp đặt dạng mô-đun.",
+                "Phương pháp làm mát: Sàn nâng, hành lang nóng/lạnh, ống khói lò sưởi và làm mát bằng chất lỏng không dẫn điện.",
+                "Smart NIC: Card mạng thông minh hỗ trợ xử lý gói tin và mã hóa tự động để giảm tải cho CPU chính.",
+                "Mạng Leaf-Spine: Loại bỏ vòng lặp mạng, tối ưu hóa tuyệt đối cho luồng giao thông Đông-Tây (giữa các máy chủ nội bộ)."
+              ],
+              examQuestion: "Kiến trúc mạng Leaf-Spine mang lại ưu thế gì cho trung tâm dữ liệu so với kiến trúc ba tầng (Three-tier) truyền thống?",
+              examAnswer: "Kiến trúc Leaf-Spine đảm bảo mọi Leaf switch đều kết nối trực tiếp đến mọi Spine switch với số lượng bước nhảy (hop) cố định là 2. Điều này loại bỏ hoàn toàn các điểm nghẽn cổ chai và triệt tiêu vòng lặp mạng mà không cần giao thức Spanning Tree, giúp tối ưu hóa băng thông cho luồng giao thông Đông-Tây vốn rất lớn trong ứng dụng đám mây."
+            },
+            {
+              id: "ch5",
+              label: "Chương 5: Máy Ảo (Virtual Machines)",
+              category: "part2",
+              detail: "Nghiên cứu nguyên lý hoạt động của Hypervisor, ảo hóa I/O và cơ chế Live Migration giúp di trú máy ảo không gián đoạn dịch vụ.",
+              bulletPoints: [
+                "Mô phỏng phần mềm (Emulation): Dịch mã lệnh giữa các kiến trúc phần cứng khác nhau, độ trễ rất cao.",
+                "Cận ảo hóa (Para-virtualization): Yêu cầu sửa đổi mã nguồn HĐH khách để gửi các Hypercalls lên Hypervisor.",
+                "Ảo hóa toàn phần (Full Virtualization): Giữ nguyên HĐH khách nhờ hỗ trợ phần cứng ảo hóa cấp độ CPU (Ring -1).",
+                "Live Migration: Sử dụng cơ chế Pre-copy và Stop-and-copy để di chuyển máy ảo đang hoạt động mà không gây mất kết nối."
+              ],
+              examQuestion: "Mô tả cơ chế hoạt động của thuật toán Live Migration (Di trú trực tiếp) giúp máy ảo không bị ngắt kết nối mạng?",
+              examAnswer: "Live Migration sử dụng 3 giai đoạn: Đầu tiên (Pre-copy), toàn bộ trang bộ nhớ của VM được sao chép sang máy chủ mới trong khi VM vẫn chạy và xử lý yêu cầu. Các trang bị sửa đổi (dirty pages) được theo dõi liên tục. Tiếp theo (Stop-and-copy), VM được tạm dừng trong vài mili giây để sao chép nốt các trang bị sửa đổi cuối cùng và trạng thái thanh ghi CPU. Cuối cùng, VM được kích hoạt chạy ở máy chủ mới và gửi tín hiệu ARP mạng để cập nhật đường truyền."
+            },
+            {
+              id: "ch6",
+              label: "Chương 6: Container & Công Nghệ Docker",
+              category: "part2",
+              detail: "Khảo sát cơ chế cô lập của Linux Namespaces và cấu trúc đóng gói Image không thay đổi của Docker.",
+              bulletPoints: [
+                "Linux Namespaces cô lập: Mount (Hệ thống tệp), PID (Tiến trình), Net (Mạng), User (Định danh), IPC (Giao tiếp nội bộ).",
+                "Docker Image là tập hợp các lớp tệp tin xếp chồng lên nhau dưới dạng chỉ đọc (Read-only layers).",
+                "Dockerfile chứa các chỉ thị đóng gói: FROM (chọn base OS), RUN (thực thi lệnh đóng gói), ENTRYPOINT (tiến trình chính).",
+                "Vòng đời container do tiến trình nền 'dockerd' kiểm soát thông qua các lệnh gọi API."
+              ],
+              examQuestion: "Tại sao Docker Image lại được thiết kế dưới dạng không thể thay đổi (Immutable) và phân lớp (Layered)?",
+              examAnswer: "Thiết kế không thể thay đổi (Immutable) đảm bảo tính chất 'chạy ở đâu cũng giống nhau' (reproducible), loại bỏ lỗi cấu hình môi trường. Thiết kế phân lớp (Layered) sử dụng hệ thống tệp hợp nhất (Union File System) giúp các Image khác nhau có thể dùng chung các lớp cơ sở (như lớp Base OS), giúp tiết kiệm tối đa không gian lưu trữ và tăng tốc độ tải ảnh về máy chủ."
+            },
+            {
+              id: "ch7ch8",
+              label: "Chương 7 & 8: Mạng Ảo & Lưu Trữ Ảo",
+              category: "part2",
+              detail: "Tìm hiểu cấu trúc mạng ảo hóa (VLAN, VXLAN, SDN) và các giải pháp lưu trữ ảo hóa cốt lõi (NAS, SAN, HCI, Object Storage).",
+              bulletPoints: [
+                "VXLAN: Đóng gói gói tin Ethernet trong gói tin IP, mở rộng giới hạn mạng ảo lên hơn 16 triệu mạng.",
+                "SDN (Software Defined Networking): Sử dụng bộ điều khiển trung tâm (SDN Controller) để cấu hình các luồng mạng qua OpenFlow.",
+                "NAS (Network Attached Storage): Lưu trữ hướng tệp (File-oriented), dễ dàng chia sẻ giữa nhiều container thông qua NFS.",
+                "SAN (Storage Area Network): Lưu trữ hướng khối (Block-oriented) tốc độ cao, ánh xạ các ổ đĩa ảo độc lập.",
+                "HCI (Hyper-Converged Infrastructure): Tích hợp trực tiếp lưu trữ và tính toán trên cùng máy chủ để giảm độ trễ mạng.",
+                "Object Storage: Lưu trữ phi cấu trúc, truy cập qua RESTful API, quản lý bằng các Bể chứa (Buckets)."
+              ],
+              examQuestion: "Sự khác biệt về kiến trúc và trường hợp sử dụng giữa lưu trữ dạng Khối (Block Storage/SAN) và lưu trữ dạng Đối tượng (Object Storage)?",
+              examAnswer: "Lưu trữ dạng Khối chia nhỏ dữ liệu thành các khối độc lập không có siêu dữ liệu đi kèm, hoạt động ở mức thấp nhất, phù hợp để cài đặt hệ điều hành, cơ sở dữ liệu giao dịch cần độ trễ cực thấp. Lưu trữ dạng Đối tượng lưu trữ tệp tin kèm theo siêu dữ liệu tùy chỉnh phong phú và khóa định danh duy nhất, truy cập thông qua giao thức HTTP/REST, có khả năng mở rộng không giới hạn, phù hợp để lưu trữ tệp tĩnh (hình ảnh, video, sao lưu)."
+            }
+          ]
+        },
+        {
+          id: "part3",
+          label: "Phần III: Tự Động Hóa & Điều Phối",
+          category: "part3",
+          detail: "Tìm hiểu các mô hình tự động hóa hạ tầng bằng mã nguồn (IaC) và cách thức công cụ điều phối Kubernetes quản lý vòng đời ứng dụng phức tạp.",
+          bulletPoints: [
+            "Năm cấp độ tự động hóa trung tâm dữ liệu từ cấu hình ngoại tuyến đến tự động sửa lỗi (AIOps).",
+            "Đặc tả khai báo (Declarative) mô tả trạng thái mong muốn thay vì các lệnh thực thi từng bước (Imperative).",
+            "Kubernetes Cluster: Kiến trúc gồm Master Node (Control Plane) và Worker Nodes chạy Pods.",
+            "Cơ chế tự phục hồi (Self-healing), cân bằng tải và nâng cấp không gián đoạn (Rolling updates) của Kubernetes."
+          ],
+          examQuestion: "Tại sao triết lý thiết kế Khai báo (Declarative) lại ưu việt hơn thiết kế Mệnh lệnh (Imperative) trong tự động hóa đám mây?",
+          examAnswer: "Vì thiết kế Khai báo chỉ yêu cầu quản trị viên định nghĩa trạng thái đích cuối cùng của hệ thống (Ví dụ: 'tôi muốn có 3 Pods chạy ứng dụng web này'). Bộ điều phối đám mây sẽ tự động so sánh trạng thái hiện tại với trạng thái đích để tự thực hiện các hành động cần thiết. Nếu một máy chủ bị lỗi làm giảm số Pod xuống còn 2, hệ thống tự động khởi tạo thêm 1 Pod mới để đạt trạng thái mong muốn mà không cần lệnh thủ công của con người.",
+          children: [
+            {
+              id: "ch9",
+              label: "Chương 9: Tự Động Hóa Hạ Tầng",
+              category: "part3",
+              detail: "Phân tích 5 cấp độ tự động hóa, vai trò của Hạ tầng như mã (IaC) và triết lý thiết kế hướng ý định (Intent-based).",
+              bulletPoints: [
+                "Cấp độ 4-5 tự động hóa sử dụng học máy (AIOps) để tự phát hiện nguyên nhân gốc rễ và tự động sửa lỗi.",
+                "IaC (Infrastructure as Code): Quản lý tài nguyên phần cứng bằng các tệp mã nguồn cấu hình.",
+                "Mô hình đẩy (Push) gửi trực tiếp cấu hình từ máy chủ trung tâm đến các máy chủ vệ tinh.",
+                "Mô hình kéo (Pull) yêu cầu các tác vụ nền (Agents) trên máy chủ vệ tinh chủ động kéo cấu hình về tự cài đặt."
+              ],
+              examQuestion: "Trình bày ưu và nhược điểm của mô hình cấu hình dạng Kéo (Pull-based) so với mô hình Đẩy (Push-based) trong IaC?",
+              examAnswer: "Mô hình Kéo (Pull-based) có ưu điểm là khả năng mở rộng cực lớn, các máy chủ mới khởi động chỉ cần kéo cấu hình từ máy chủ trung tâm về tự cài đặt mà không làm quá tải máy chủ trung tâm. Nhược điểm là bắt buộc phải cài đặt một tiến trình tác nhân (Agent) hoạt động liên tục trên mỗi máy chủ vệ tinh. Mô hình Đẩy (Push-based) thì ngược lại, dễ kiểm soát tập trung từ một máy chủ chính nhưng dễ gặp nghẽn cổ chai khi số lượng máy chủ vệ tinh quá lớn."
+            },
+            {
+              id: "ch10",
+              label: "Chương 10: Điều Phối & Kubernetes",
+              category: "part3",
+              detail: "Nghiên cứu kiến trúc bên trong của Kubernetes, cách thức phân phối các Pod và vai trò của các dịch vụ Control Plane.",
+              bulletPoints: [
+                "Pod: Đơn vị triển khai cơ bản của K8s, các container trong Pod dùng chung một địa chỉ IP ảo qua localhost.",
+                "Init Containers: Các container khởi tạo chạy tuần tự, bắt buộc phải hoàn thành trước khi container chính khởi động.",
+                "Control Plane (Master Node): Gồm API Server (trung tâm giao tiếp), Scheduler (lập lịch), etcd (lưu trữ trạng thái), và Controller Manager.",
+                "Worker Node: Chạy Kubelet để nhận lệnh từ Master, Service Proxy (kube-proxy) để định cấu hình định tuyến iptables."
+              ],
+              examQuestion: "Tại sao etcd lại được lựa chọn làm kho lưu trữ trạng thái của Kubernetes Control Plane và nó hoạt động theo cơ chế nào?",
+              examAnswer: "Vì etcd là một kho lưu trữ khóa-giá trị phân tán, có tính nhất quán cực cao và tính sẵn sàng cao. Nó hoạt động dựa trên thuật toán đồng thuận Raft, đảm bảo dữ liệu cấu hình và trạng thái của toàn bộ cụm Kubernetes luôn đồng nhất trên mọi nút Master, ngăn chặn hoàn toàn hiện tượng bất đồng bộ dữ liệu cấu hình khi một nút Master bị lỗi."
+            }
+          ]
+        },
+        {
+          id: "part4",
+          label: "Phần IV: Mô Hình Lập Trình Đám Mây",
+          category: "part4",
+          detail: "Nghiên cứu các kiến trúc phần mềm được thiết kế tối ưu cho môi trường đám mây: từ mô hình xử lý dữ liệu lớn song song (MapReduce), mô hình dịch vụ phân rã (Microservices) đến mô hình phi máy chủ (Serverless).",
+          bulletPoints: [
+            "Mô hình MapReduce của Apache Hadoop xử lý song song các tệp dữ liệu khổng lồ dựa trên nguyên lý đưa tính toán đến gần dữ liệu.",
+            "Phân rã ứng dụng nguyên khối thành Microservices để tăng tốc độ phát triển và khả năng co giãn cô lập.",
+            "Thiết kế hướng bộ điều khiển (Control Loop) của Kubernetes để duy trì tính ổn định của hệ thống.",
+            "Điện toán không máy chủ (Serverless) dựa trên các hàm phi trạng thái (Stateless) được kích hoạt bởi sự kiện."
+          ],
+          examQuestion: "Tại sao thiết kế phi trạng thái (Stateless) là bắt buộc đối với mô hình điện toán không máy chủ (Serverless/FaaS)?",
+          examAnswer: "Vì các thực thể chạy hàm (containers) trong mô hình Serverless có vòng đời cực kỳ ngắn (ephemeral) và có thể tự động co giãn về không (scale to zero) khi rảnh. Nếu hàm lưu trữ trạng thái (như thông tin phiên làm việc của người dùng) trong bộ nhớ RAM nội bộ, dữ liệu đó sẽ biến mất hoàn toàn khi container bị thu hồi. Thiết kế phi trạng thái buộc hàm phải đẩy mọi dữ liệu cần lưu giữ ra các cơ sở dữ liệu hoặc kho lưu trữ đối tượng bên ngoài, giúp hệ thống co giãn an toàn ở bất kỳ máy chủ nào.",
+          children: [
+            {
+              id: "ch11",
+              label: "Chương 11: Mô Hình MapReduce & Hadoop",
+              category: "part4",
+              detail: "Khảo sát thuật toán MapReduce của Google và hệ thống tệp phân tán HDFS của Apache Hadoop.",
+              bulletPoints: [
+                "Quy trình 5 bước: Split (chia nhỏ tệp), Map (ánh xạ khóa-giá trị), Shuffle (sắp xếp), Reduce (thu gọn), Merge (hợp nhất).",
+                "HDFS gồm NameNode (quản lý siêu dữ liệu) và các DataNodes lưu trữ trực tiếp các khối dữ liệu (Mặc định 128MB).",
+                "Cơ chế nhân bản (Replication) mặc định 3 bản giúp HDFS tự phục hồi dữ liệu khi đĩa cứng hỏng.",
+                "Nguyên lý xếp lịch song vị trí (Colocation): Chạy tác vụ Map ngay tại DataNode đang giữ khối dữ liệu đó để tránh truyền qua mạng."
+              ],
+              examQuestion: "Trình bày cách thức HDFS tự phục hồi dữ liệu (Fault tolerance) khi một DataNode bất kỳ trong cụm bị hỏng?",
+              examAnswer: "Khi một DataNode bị hỏng, nó sẽ ngừng gửi gói tin nhịp tim (Heartbeat) định kỳ về NameNode. NameNode phát hiện ra DataNode này đã chết và tra cứu bảng siêu dữ liệu để tìm ra các khối dữ liệu (Blocks) bị mất bản sao. NameNode lập tức ra lệnh cho các DataNode đang giữ bản sao còn lại của khối đó thực hiện nhân bản (Replicate) sang các DataNode đang hoạt động khác, khôi phục hệ số nhân bản về mức mặc định là 3."
+            },
+            {
+              id: "ch12ch13",
+              label: "Chương 12 & 13: Microservices & Bộ Điều Khiển",
+              category: "part4",
+              detail: "Nghiên cứu thiết kế kiến trúc Microservices và các cơ chế quản lý hướng bộ điều khiển tự động.",
+              bulletPoints: [
+                "Microservices giúp phân rã ứng dụng nguyên khối, cho phép nâng cấp độc lập và cô lập lỗi tốt hơn.",
+                "Rủi ro lỗi dây chuyền (Cascading errors) và bế tắc hệ thống (Deadlock) do phụ thuộc vòng lặp khi khởi động lại.",
+                "Service Mesh Proxy (như Istio, Linkerd) đặt trước các dịch vụ để quản lý định tuyến, bảo mật và giám sát tự động.",
+                "Vòng lặp kiểm soát (Control Loop) của Kubernetes: Informer (lắng nghe sự kiện), Workqueue, Workers và hàm Reconcile."
+              ],
+              examQuestion: "Trình bày cơ chế hoạt động của một bộ điều khiển (Controller) trong Kubernetes để tự động đồng bộ hóa trạng thái hệ thống?",
+              examAnswer: "Một bộ điều khiển hoạt động theo vòng lặp vô hạn hướng sự kiện. Bộ phận Informer (hoặc Watcher) lắng nghe các thay đổi trạng thái của tài nguyên từ API Server và đẩy sự kiện vào hàng đợi Workqueue. Bộ phận Dispatcher rút sự kiện từ hàng đợi và gọi hàm Reconcile. Hàm này sẽ so sánh trạng thái thực tế của tài nguyên với trạng thái mong muốn trong đặc tả, sau đó thực hiện các hành động bổ sung/sửa đổi/xóa tài nguyên để đưa hệ thống về trạng thái cân bằng."
+            },
+            {
+              id: "ch14ch15",
+              label: "Chương 14 & 15: Serverless & Quy Trình DevOps",
+              category: "part4",
+              detail: "Tìm hiểu kiến trúc Điện toán không máy chủ (Serverless), triết lý DevOps và quy trình phân phối phần mềm CI/CD hiện đại.",
+              bulletPoints: [
+                "Serverless (FaaS) tự động co giãn từ không đến vô cực (Scale to zero / Scale to infinity) dựa trên trình kích hoạt sự kiện.",
+                "DevOps hợp nhất 3 đội ngũ: Phát triển (Dev), QA (Kiểm thử), Vận hành (Ops) nhằm rút ngắn chu kỳ thay đổi.",
+                "Tích hợp liên tục (CI) liên tục xây dựng và tự động kiểm thử phần mềm trên các mô-đun nhỏ.",
+                "Triển khai liên tục (CD) sử dụng các chiến lược triển khai: Sandbox, Canary, Blue/Green để giảm thiểu rủi ro."
+              ],
+              examQuestion: "So sánh sự khác biệt và trường hợp sử dụng giữa hai chiến lược triển khai: Canary Deployment và Blue/Green Deployment?",
+              examAnswer: "Canary Deployment triển khai phiên bản mới song song với phiên bản cũ trên cùng một hạ tầng và chuyển một lượng nhỏ lưu lượng người dùng thực tế (ví dụ 5%) trải nghiệm trước. Phù hợp để kiểm tra lỗi thực tế với tải nhỏ. Blue/Green Deployment duy trì song song hai hạ tầng sản xuất hoàn chỉnh độc lập (Blue chạy bản cũ, Green chạy bản mới). Bộ định tuyến chuyển đổi toàn bộ 100% lưu lượng sang Green khi kiểm thử hoàn tất. Phù hợp để phát hành các bản nâng cấp lớn cần khả năng đảo ngược (Rollback) tức thì nếu có lỗi xảy ra."
+            }
+          ]
+        },
+        {
+          id: "part5",
+          label: "Phần V: Các Khía Cạnh Khác Của Đám Mây",
+          category: "part5",
+          detail: "Khám phá các xu hướng phát triển mới nhất của điện toán đám mây: từ điện toán biên, các mô hình bảo mật hiện đại đến các đặc tả kiểm định toán học giúp kiểm soát độ phức tạp của hệ thống.",
+          bulletPoints: [
+            "Tính toán biên (Edge Computing) và cấu trúc phân tầng Fog sử dụng bộ đệm (Caching) đa cấp giải quyết triệt để vấn đề độ trễ mạng.",
+            "Mô hình bảo mật Không tin tưởng (Zero Trust Model) dựa trên quản lý định danh tập trung (IdM) và cổng PAM.",
+            "Kiểm soát độ phức tạp của các hệ thống phân tán lớn bằng mô hình đồ thị và ngôn ngữ đặc tả toán học TLA+."
+          ],
+          examQuestion: "Tại sao việc thiết kế các hệ thống phân tán đám mây lớn bắt buộc phải sử dụng các đặc tả toán học kiểm định hình thức như TLA+?",
+          examAnswer: "Vì các hệ thống phân tán có tính bất đồng bộ cao, các thông điệp truyền mạng có thể bị trễ, mất hoặc đảo lộn trình tự ngẫu nhiên. Số lượng kịch bản lỗi có thể xảy ra lớn đến mức các phương pháp kiểm thử (Testing) thông thường không thể bao phủ hết. Đặc tả toán học TLA+ sử dụng các công cụ kiểm định mô hình (Model Checkers) để kiểm tra tất cả các trạng thái khả dĩ của hệ thống, giúp phát hiện sớm các lỗi logic thiết kế nghiêm trọng (như bế tắc liveness hay vi phạm an toàn safety) trước khi tiến hành viết mã nguồn.",
+          children: [
+            {
+              id: "ch16",
+              label: "Chương 16: Tính Toán Biên & IIoT",
+              category: "part5",
+              detail: "Tìm hiểu vai trò của Edge Computing, cấu trúc Fog Hierarchy và giao thức truyền thông công nghiệp DDS Databus.",
+              bulletPoints: [
+                "Edge Computing chuyển dịch tính toán và lưu trữ về gần các thiết bị biên để giảm độ trễ mạng.",
+                "Cấu trúc Fog Hierarchy: Phân cấp trung tâm dữ liệu thành nhiều tầng trung gian gần người dùng để tối ưu hóa bộ đệm (Caching).",
+                "DDS (Data Distribution Service) Databus: Trục truyền thông phân tán dựa trên mô hình xuất bản - đăng ký (Publish-Subscribe).",
+                "Cổng kết nối (Gateways) thực hiện lọc dữ liệu cục bộ trước khi chuyển lên các tầng cao hơn của đám mây."
+              ],
+              examQuestion: "Trình bày vai trò của cơ chế lọc dữ liệu tại các Cổng kết nối (Gateways) trong kiến trúc Fog Hierarchy?",
+              examAnswer: "Các thiết bị biên (như cảm biến công nghiệp) tạo ra một lượng dữ liệu thô khổng lồ liên tục từng mili giây. Việc gửi toàn bộ dữ liệu thô này lên đám mây công cộng sẽ gây nghẽn băng thông mạng và tốn chi phí lưu trữ không cần thiết. Cổng kết nối (Gateways) tại tầng Fog thực hiện lọc dữ liệu cục bộ, chỉ lưu trữ các thay đổi bất thường (Anomalies) hoặc tổng hợp dữ liệu định kỳ trước khi chuyển tiếp lên đám mây, giúp tối ưu hóa băng thông mạng."
+            },
+            {
+              id: "ch17",
+              label: "Chương 17: Bảo Mật & Quyền Riêng Tư",
+              category: "part5",
+              detail: "Nghiên cứu mô hình bảo mật Zero Trust, hệ thống quản lý định danh tập trung (IdM) và bảo mật luồng công việc (Workflow security).",
+              bulletPoints: [
+                "Zero Trust Model: Mọi yêu cầu truy cập đều phải được xác thực riêng biệt, loại bỏ hoàn toàn khái niệm vùng tin cậy nội bộ.",
+                "IdM (Identity Management) sử dụng cơ chế đăng nhập một lần (SSO) cấp phát các thẻ kỹ thuật số để tránh đăng nhập nhiều lần.",
+                "PAM (Privileged Access Management): Quản lý nghiêm ngặt các tài khoản quản trị viên tối cao và ghi lại toàn bộ vết kiểm toán.",
+                "Workflow Security: Chính sách bảo mật luôn đi kèm với dữ liệu (Data-centric), ngay cả khi dữ liệu di chuyển khỏi đám mây."
+              ],
+              examQuestion: "Sự khác biệt về triết lý bảo mật giữa mô hình mạng pháo đài (Perimeter Security) truyền thống và mô hình Không tin tưởng (Zero Trust Model) trong đám mây?",
+              examAnswer: "Mô hình mạng pháo đài (Perimeter Security) dựa trên giả định rằng mọi thực thể bên trong bức tường lửa (Firewall) đều an toàn và đáng tin cậy, chỉ tập trung kiểm soát lối vào. Mô hình Không tin tưởng (Zero Trust Model) giả định rằng mọi yêu cầu truy cập, bất kể xuất phát từ bên trong hay bên ngoài mạng lưới, đều là mối đe dọa tiềm ẩn. Nó liên tục xác thực định danh của thực thể và thiết bị, cấp đặc quyền tối thiểu (Least privilege) trên từng giao dịch riêng biệt."
+            },
+            {
+              id: "ch18",
+              label: "Chương 18: Quản Lý Độ Phức Tạp",
+              category: "part5",
+              detail: "Khảo sát các phương pháp mô hình hóa hệ thống bằng đồ thị và ngôn ngữ đặc tả toán học TLA+ để phòng ngừa lỗi thiết kế.",
+              bulletPoints: [
+                "Mô hình đồ thị định hướng: Giúp phát hiện sớm các chu kỳ phụ thuộc vòng lặp (dependency cycles) gây bế tắc (deadlock).",
+                "Phân tích chuỗi trình tự khởi động (Startup sequence) để thiết lập thứ tự kích hoạt dịch vụ không bị xung đột.",
+                "TLA+ (Temporal Logic of Actions) mô tả hệ thống thông qua trạng thái của các biến và các bước chuyển dịch trạng thái.",
+                "PlusCal: Ngôn ngữ trung gian có cú pháp giống thuật toán giúp biên dịch dễ dàng sang đặc tả toán học TLA+."
+              ],
+              examQuestion: "Làm thế nào để sử dụng mô hình đồ thị định hướng (Directed Graph) nhằm phát hiện và phòng ngừa lỗi bế tắc (Deadlock) trong chuỗi khởi động các dịch vụ?",
+              examAnswer: "Hệ thống xây dựng một đồ thị định hướng nơi mỗi nút (Node) đại diện cho một dịch vụ và mỗi cạnh (Edge) từ nút A sang nút B thể hiện dịch vụ A cần gọi dịch vụ B tại thời điểm khởi động. Bằng cách áp dụng các thuật toán tìm kiếm đồ thị (như tìm kiếm theo chiều sâu - DFS), hệ thống sẽ phát hiện xem có sự tồn tại của chu kỳ phụ thuộc vòng lặp nào không (ví dụ A gọi B, B gọi C, C gọi lại A). Nếu phát hiện chu kỳ, hệ thống sẽ cảnh báo nhà thiết kế để cấu hình lại các điểm khởi động hoặc sử dụng các biến cờ hiệu để bẻ gãy chu kỳ phụ thuộc vòng lặp này."
+            }
+          ]
+        }
+      ]
+    };
+
+    // Khởi tạo các biến kiểm soát Canvas (Zoom, Pan)
+    let zoomLevel = 0.8;
+    let panX = 100;
+    let panY = 50;
+    let isDragging = false;
+    let startX, startY;
+    let selectedNodeId = "root";
+
+    // Danh sách lưu trữ trạng thái đóng/mở của các node (Mặc định mở các node cấp 1)
+    const collapsedNodes = new Set(["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7ch8", "ch9", "ch10", "ch11", "ch12ch13", "ch14ch15", "ch16", "ch17", "ch18"]);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initApp();
+    });
+
+    function initApp() {
+      const container = document.getElementById("mindmap-container");
+      const canvas = document.getElementById("mindmap-canvas");
+
+      // Cập nhật vị trí ban đầu của Canvas phù hợp góc nhìn rộng
+      updateCanvasTransform();
+
+      // Thiết lập sự kiện kéo thả (Pan) trên Container
+      container.addEventListener("mousedown", (e) => {
+        // Chỉ kéo thả khi không nhấp vào nút điều khiển hoặc node cụ thể
+        if (e.target.closest(".mindmap-node") || e.target.closest("button")) return;
+        isDragging = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+        container.style.cursor = "grabbing";
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        panX = e.clientX - startX;
+        panY = e.clientY - startY;
+        updateCanvasTransform();
+      });
+
+      window.addEventListener("mouseup", () => {
+        isDragging = false;
+        container.style.cursor = "grab";
+      });
+
+      // Thiết lập sự kiện phóng to / thu nhỏ bằng cuộn chuột
+      container.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const zoomFactor = 1.05;
+        if (e.deltaY < 0) {
+          zoomLevel = Math.min(zoomLevel * zoomFactor, 2.0);
+        } else {
+          zoomLevel = Math.max(zoomLevel / zoomFactor, 0.3);
+        }
+        updateCanvasTransform();
+      }, { passive: false });
+
+      // Sự kiện nút điều khiển Zoom
+      document.getElementById("btn-zoom-in").addEventListener("click", () => {
+        zoomLevel = Math.min(zoomLevel * 1.2, 2.0);
+        updateCanvasTransform();
+      });
+
+      document.getElementById("btn-zoom-out").addEventListener("click", () => {
+        zoomLevel = Math.max(zoomLevel / 1.2, 0.3);
+        updateCanvasTransform();
+      });
+
+      document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+        zoomLevel = 0.8;
+        panX = 100;
+        panY = 50;
+        updateCanvasTransform();
+        showToast("Đã khôi phục góc nhìn mặc định");
+      });
+
+      // Sự kiện Đóng/Mở nhanh
+      document.getElementById("btn-expand-all").addEventListener("click", () => {
+        collapsedNodes.clear();
+        renderMindmap();
+        showToast("Đã mở rộng tất cả các nhánh");
+      });
+
+      document.getElementById("btn-collapse-all").addEventListener("click", () => {
+        // Thu gọn tất cả các nút con
+        const traverse = (node) => {
+          if (node.children) {
+            collapsedNodes.add(node.id);
+            node.children.forEach(traverse);
+          }
+        };
+        mindmapData.children.forEach(traverse);
+        renderMindmap();
+        showToast("Đã thu gọn các nhánh chi tiết");
+      });
+
+      // Đóng mở Panel chi tiết bằng nút
+      document.getElementById("btn-close-panel").addEventListener("click", () => {
+        const panel = document.getElementById("details-panel");
+        panel.classList.toggle("translate-x-full");
+        panel.classList.toggle("w-0");
+        panel.classList.toggle("w-[450px]");
+      });
+
+      // Chuyển đổi giao diện Sáng/Tối
+      const themeToggle = document.getElementById("btn-theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        showToast(document.documentElement.classList.contains("dark") ? "Đã chuyển sang giao diện tối" : "Đã chuyển sang giao diện sáng");
+      });
+
+      // Tìm kiếm thời gian thực
+      const searchInput = document.getElementById("search-input");
+      searchInput.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        if (query.length > 0) {
+          searchAndHighlight(query);
+        } else {
+          // Xoá highlight
+          renderMindmap();
+        }
+      });
+
+      // Render lần đầu tiên
+      renderMindmap();
+      // Hiển thị chi tiết node Root mặc định
+      showDetails(mindmapData);
+    }
+
+    function updateCanvasTransform() {
+      const canvas = document.getElementById("mindmap-canvas");
+      canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+      // Vẽ lại các đường kết nối khi thay đổi vị trí
+      drawConnections();
+    }
+
+    // Hàm duyệt tìm kiếm và tự động mở các nút cha nếu nút con khớp từ khoá
+    function searchAndHighlight(query) {
+      const matchedIds = new Set();
+      const parentsToExpand = new Set();
+
+      const traverse = (node, parentPath = []) => {
+        const matchTitle = node.label.toLowerCase().includes(query);
+        const matchDetail = node.detail.toLowerCase().includes(query);
+        const matchBullets = node.bulletPoints && node.bulletPoints.some(b => b.toLowerCase().includes(query));
+
+        if (matchTitle || matchDetail || matchBullets) {
+          matchedIds.add(node.id);
+          parentPath.forEach(id => parentsToExpand.add(id));
+        }
+
+        if (node.children) {
+          node.children.forEach(child => {
+            traverse(child, [...parentPath, node.id]);
+          });
+        }
+      };
+
+      traverse(mindmapData);
+
+      // Thực hiện mở các nút cha
+      parentsToExpand.forEach(id => {
+        collapsedNodes.delete(id);
+      });
+
+      renderMindmap(matchedIds);
+    }
+
+    // Kết xuất đồ họa Mindmap động
+    function renderMindmap(matchedIds = new Set()) {
+      const canvas = document.getElementById("mindmap-canvas");
+      canvas.innerHTML = ""; // Xoá sạch canvas để vẽ lại
+
+      // Tính toán toạ độ (X, Y) của các node theo cấu trúc phân tầng tự động (Left-to-Right)
+      const layoutData = calculateLayout(mindmapData);
+
+      // Vẽ các node lên canvas
+      renderNodes(layoutData, canvas, matchedIds);
+
+      // Vẽ các đường nối giữa các node dựa trên toạ độ thực tế
+      setTimeout(drawConnections, 50);
+    }
+
+    // Thuật toán tính toán toạ độ cây phân cấp mềm dẻo (Tự động tính độ rộng/cao của nhánh con)
+    function calculateLayout(rootNode) {
+      const levelWidth = 320; // Khoảng cách chiều ngang giữa các cấp bậc
+      const nodeMinHeight = 90; // Khoảng cách tối thiểu giữa các dòng theo chiều dọc
+
+      const getSubtreeHeight = (node) => {
+        if (collapsedNodes.has(node.id) || !node.children || node.children.length === 0) {
+          return nodeMinHeight;
+        }
+        let height = 0;
+        node.children.forEach(child => {
+          height += getSubtreeHeight(child);
+        });
+        return Math.max(height, nodeMinHeight);
+      };
+
+      const setCoordinates = (node, x, minY) => {
+        const subtreeHeight = getSubtreeHeight(node);
+        const y = minY + subtreeHeight / 2;
+
+        const result = {
+          id: node.id,
+          label: node.label,
+          category: node.category,
+          detail: node.detail,
+          bulletPoints: node.bulletPoints,
+          examQuestion: node.examQuestion,
+          examAnswer: node.examAnswer,
+          x: x,
+          y: y,
+          height: subtreeHeight,
+          children: []
+        };
+
+        if (!collapsedNodes.has(node.id) && node.children && node.children.length > 0) {
+          let currentMinY = minY;
+          node.children.forEach(child => {
+            const childLayout = setCoordinates(child, x + levelWidth, currentMinY);
+            result.children.push(childLayout);
+            currentMinY += childLayout.height;
+          });
+        }
+
+        return result;
+      };
+
+      return setCoordinates(rootNode, 50, 50);
+    }
+
+    // Hàm đệ quy vẽ các Node lên DOM
+    function renderNodes(node, canvas, matchedIds) {
+      const nodeDiv = document.createElement("div");
+      nodeDiv.id = `node-${node.id}`;
+      nodeDiv.className = `mindmap-node absolute z-10 p-3 rounded-lg border shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between w-64 h-20 text-xs no-select `;
+
+      // Thiết lập màu sắc theo phân loại danh mục (category)
+      let colorClasses = "";
+      if (node.id === "root") {
+        colorClasses = "bg-red-500 border-red-600 text-white hover:bg-red-600";
+      } else if (node.category === "part1") {
+        colorClasses = "bg-orange-50 dark:bg-orange-950/40 border-orange-200 dark:border-orange-800 hover:border-orange-400 dark:hover:border-orange-600";
+      } else if (node.category === "part2") {
+        colorClasses = "bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800 hover:border-green-400 dark:hover:border-green-600";
+      } else if (node.category === "part3") {
+        colorClasses = "bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-800 hover:border-cyan-400 dark:hover:border-cyan-600";
+      } else if (node.category === "part4") {
+        colorClasses = "bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800 hover:border-purple-400 dark:hover:border-purple-600";
+      } else if (node.category === "part5") {
+        colorClasses = "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 hover:border-amber-400 dark:hover:border-amber-600";
+      }
+
+      // Làm nổi bật nếu được chọn hoặc khớp từ khoá tìm kiếm
+      const isSelected = selectedNodeId === node.id;
+      const isMatched = matchedIds.has(node.id);
+
+      if (isSelected) {
+        nodeDiv.className += `ring-4 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900 `;
+      }
+
+      if (isMatched) {
+        nodeDiv.className += `bg-yellow-100 dark:bg-yellow-950/60 border-yellow-400 dark:border-yellow-600 scale-105 `;
+      } else {
+        nodeDiv.className += colorClasses;
+      }
+
+      // Định vị toạ độ tuyệt đối
+      nodeDiv.style.left = `${node.x}px`;
+      nodeDiv.style.top = `${node.y - 40}px`; // Căn chỉnh giữa trục Y của hộp
+
+      // Tạo nội dung nhãn hiển thị
+      const isParent = mindmapData.children.some(c => c.id === node.id) || (node.id === "root");
+      const titleFontClass = isParent ? "font-bold text-sm tracking-wide" : "font-semibold";
+
+      nodeDiv.innerHTML = `
+        <div class="flex-1 overflow-hidden pr-3 flex flex-col justify-center">
+          <div class="${titleFontClass} truncate">${node.label}</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-1">${node.detail || ""}</div>
+        </div>
+      `;
+
+      // Nút đóng/mở rộng đối với các nút có con
+      const hasChildren = getHasChildrenInOriginal(node.id);
+      if (hasChildren) {
+        const toggleBtn = document.createElement("button");
+        toggleBtn.className = `absolute right-2 top-1/2 transform -translate-y-1/2 w-5 h-5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-indigo-500 rounded-full flex items-center justify-center text-[10px] font-bold shadow-md z-20 transition-colors`;
+        toggleBtn.innerHTML = collapsedNodes.has(node.id) ? "+" : "-";
+        
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation(); // Ngăn chặn kích hoạt sự kiện chọn node
+          if (collapsedNodes.has(node.id)) {
+            collapsedNodes.delete(node.id);
+            showToast(`Đã mở nhánh: ${node.label}`);
+          } else {
+            collapsedNodes.add(node.id);
+            showToast(`Đã thu gọn nhánh: ${node.label}`);
+          }
+          renderMindmap();
+        });
+        nodeDiv.appendChild(toggleBtn);
+      }
+
+      // Sự kiện click để xem chi tiết
+      nodeDiv.addEventListener("click", () => {
+        selectedNodeId = node.id;
+        // Vẽ lại để cập nhật viền chọn
+        renderMindmap(matchedIds);
+        showDetails(node);
+      });
+
+      canvas.appendChild(nodeDiv);
+
+      // Đệ quy vẽ các con của nó nếu không bị đóng
+      if (node.children) {
+        node.children.forEach(child => {
+          renderNodes(child, canvas, matchedIds);
+        });
+      }
+    }
+
+    // Kiểm tra xem node có con thực sự trong dữ liệu gốc không
+    function getHasChildrenInOriginal(nodeId) {
+      const findNode = (n) => {
+        if (n.id === nodeId) return n;
+        if (n.children) {
+          for (let i = 0; i < n.children.length; i++) {
+            const found = findNode(n.children[i]);
+            if (found) return found;
+          }
+        }
+        return null;
+      };
+      const originalNode = findNode(mindmapData);
+      return originalNode && originalNode.children && originalNode.children.length > 0;
+    }
+
+    // Vẽ các đường cong kết nối Bezier mượt mà bằng SVG
+    function drawConnections() {
+      const svg = document.getElementById("connections-svg");
+      svg.innerHTML = ""; // Xoá đường vẽ cũ
+
+      const layoutData = calculateLayout(mindmapData);
+
+      const drawNodeLines = (node) => {
+        if (node.children && node.children.length > 0) {
+          node.children.forEach(child => {
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            
+            // Toạ độ bắt đầu (Cạnh phải của node cha)
+            const startX = node.x + 256; 
+            const startY = node.y;
+
+            // Toạ độ kết thúc (Cạnh trái của node con)
+            const endX = child.x;
+            const endY = child.y;
+
+            // Điểm điều khiển để vẽ đường cong Bezier chữ S mượt mà
+            const controlX1 = startX + 60;
+            const controlY1 = startY;
+            const controlX2 = endX - 60;
+            const controlY2 = endY;
+
+            const d = `M ${startX} ${startY} C ${controlX1} ${controlY1}, ${controlX2} ${controlY2}, ${endX} ${endY}`;
+            
+            path.setAttribute("d", d);
+            path.setAttribute("fill", "none");
+            
+            // Cài đặt màu đường nối theo phân loại danh mục
+            let strokeColor = "rgba(148, 163, 184, 0.4)"; // Mặc định xám nhẹ
+            if (node.category === "part1") strokeColor = "rgba(249, 115, 22, 0.5)";
+            if (node.category === "part2") strokeColor = "rgba(34, 197, 94, 0.5)";
+            if (node.category === "part3") strokeColor = "rgba(6, 182, 212, 0.5)";
+            if (node.category === "part4") strokeColor = "rgba(168, 85, 247, 0.5)";
+            if (node.category === "part5") strokeColor = "rgba(245, 158, 11, 0.5)";
+
+            path.setAttribute("stroke", strokeColor);
+            path.setAttribute("stroke-width", "2");
+
+            svg.appendChild(path);
+
+            // Đệ quy cho các nút con
+            drawNodeLines(child);
+          });
+        }
+      };
+
+      drawNodeLines(layoutData);
+    }
+
+    // Hiển thị tài liệu học tập chi tiết lên Panel bên phải
+    function showDetails(node) {
+      const content = document.getElementById("details-content");
+      
+      // Tạo tiêu đề phân loại màu sắc đẹp mắt
+      let headerBg = "bg-indigo-600";
+      let catText = "CHỦ ĐỀ CHÍNH";
+      if (node.category === "part1") { headerBg = "bg-orange-500"; catText = "PHẦN I: KHÁI NIỆM & ĐỘNG LỰC"; }
+      else if (node.category === "part2") { headerBg = "bg-green-500"; catText = "PHẦN II: HẠ TẦNG & ẢO HÓA"; }
+      else if (node.category === "part3") { headerBg = "bg-cyan-500"; catText = "PHẦN III: TỰ ĐỘNG HÓA & ĐIỀU PHỐI"; }
+      else if (node.category === "part4") { headerBg = "bg-purple-500"; catText = "PHẦN IV: MÔ HÌNH LẬP TRÌNH"; }
+      else if (node.category === "part5") { headerBg = "bg-amber-500"; catText = "PHẦN V: CÁC KHÍA CẠNH KHÁC"; }
+
+      let html = `
+        <!-- Tiêu đề Phân loại -->
+        <div class="px-3 py-1 text-[10px] font-bold text-white rounded-md inline-block ${headerBg}">${catText}</div>
+        
+        <!-- Tên Node -->
+        <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">${node.label}</h2>
+        
+        <!-- Mô tả chung -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">TÓM TẮT CHUNG</h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 text-justify">${node.detail || "Không có tóm tắt chi tiết cho mục này."}</p>
+        </div>
+      `;
+
+      // Thêm các điểm kiến thức cốt lõi (Bullet points) nếu có
+      if (node.bulletPoints && node.bulletPoints.length > 0) {
+        html += `
+          <div class="space-y-3">
+            <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">KIẾN THỨC CỐT LÕI</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              ${node.bulletPoints.map(point => `
+                <li class="flex items-start space-x-2">
+                  <span class="text-indigo-500 mt-1 shrink-0">•</span>
+                  <span>${point}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      // Thêm câu hỏi ôn tập (Exam QA) nếu có
+      if (node.examQuestion) {
+        html += `
+          <div class="p-4 rounded-xl border border-indigo-100 dark:border-indigo-950 bg-indigo-50/50 dark:bg-indigo-950/20 space-y-3">
+            <div class="flex items-center space-x-2 text-indigo-600 dark:text-indigo-400 font-bold text-xs uppercase tracking-wider">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>CÂU HỎI ÔN TẬP ĐIỂN HÌNH</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${node.examQuestion}</p>
+            <div class="text-xs text-slate-600 dark:text-slate-400 border-t border-indigo-100/50 dark:border-indigo-950/50 pt-2.5 space-y-1">
+              <div class="font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wider">GỢI Ý ĐÁP ÁN:</div>
+              <p class="leading-relaxed text-justify">${node.examAnswer}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      content.innerHTML = html;
+
+      // Mở panel chi tiết nếu nó đang bị đóng
+      const panel = document.getElementById("details-panel");
+      if (panel.classList.contains("translate-x-full")) {
+        panel.classList.remove("translate-x-full");
+        panel.classList.remove("w-0");
+        panel.classList.add("w-[450px]");
+      }
+    }
+
+    // Hiển thị thông báo Toast nhanh góc dưới màn hình
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toast-text");
+      toastText.innerText = text;
+      
+      toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
