@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hệ Thống Trắc Nghiệm Điện Toán Đám Mây 120 Câu - Cập Nhật</title>
+  <title>Hệ Thống Trắc Nghiệm Điện Toán Đám Mây 120 Câu - Hoàn Chỉnh</title>
+  <!-- Nạp thư viện Tailwind CSS phục vụ giao diện -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -51,6 +51,7 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans h-screen w-screen flex flex-col bg-grid overflow-hidden">
 
+  <!-- Thanh tiêu đề điều khiển phía trên -->
   <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md flex items-center justify-between px-6 z-20 shrink-0 shadow-sm">
     <div class="flex items-center space-x-3">
       <div class="p-2 bg-indigo-600 rounded-lg text-white">
@@ -64,6 +65,7 @@
       </div>
     </div>
 
+    <!-- Bộ lọc bài học nhanh -->
     <div class="flex items-center space-x-3">
       <select id="filter-select" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
         <option value="all">Tất cả 120 câu hỏi tổng hợp</option>
@@ -82,22 +84,28 @@
     </div>
   </header>
 
+  <!-- Khung nội dung ứng dụng tách đôi -->
   <div class="flex-1 flex overflow-hidden">
     
+    <!-- Bên trái: Danh sách câu hỏi cuộn dọc -->
     <div class="flex-1 h-full overflow-y-auto px-8 py-10" id="quiz-scroll-container">
       <div class="max-w-3xl mx-auto space-y-6" id="questions-area">
-        </div>
+        <!-- Vùng hiển thị câu hỏi do JavaScript nạp động -->
+      </div>
     </div>
 
+    <!-- Bên phải: Bảng điều khiển và kết quả (Dashboard) -->
     <div class="w-80 border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 h-full p-6 flex flex-col justify-between shrink-0 shadow-lg">
       <div class="space-y-6">
         <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-2">TIẾN TRÌNH ÔN TẬP</div>
         
+        <!-- Đồng hồ bấm giờ -->
         <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-100 dark:border-slate-900">
           <span class="text-xs font-semibold text-slate-500">Thời gian làm bài:</span>
           <span id="timer-text" class="font-mono font-bold text-sm text-indigo-600 dark:text-indigo-400">00:00:00</span>
         </div>
 
+        <!-- Các chỉ số thống kê kết quả -->
         <div class="grid grid-cols-2 gap-3">
           <div class="p-3 bg-green-50/50 dark:bg-green-950/10 border border-green-100 dark:border-green-950 rounded-xl text-center">
             <div class="text-[10px] font-bold text-green-600 uppercase tracking-wider">Đúng</div>
@@ -131,6 +139,7 @@
         </div>
       </div>
 
+      <!-- Các nút điều hướng nhanh -->
       <div class="space-y-2">
         <button id="btn-reset-quiz" class="w-full py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition-colors">
           Làm Lại Từ Đầu
@@ -396,7 +405,7 @@
         q: "Tại sao tính linh hoạt co giãn (Elasticity) của đám mây giúp các công ty khởi nghiệp giảm thiểu rủi ro kinh doanh?",
         options: [
           "Vì đám mây tự động viết mã nguồn ứng dụng thay cho lập trình viên",
-          "Doanh nghiệp có thể bắt đầu with quy mô hạ tầng cực nhỏ, sau đó tự động mở rộng khi có nhiều khách hàng và co rút lại để giảm chi phí nếu kinh doanh sa sút",
+          "Doanh nghiệp có thể bắt đầu với quy mô hạ tầng cực nhỏ, sau đó tự động mở rộng khi có nhiều khách hàng và co rút lại để giảm chi phí nếu kinh doanh sa sút",
           "Vì đám mây loại bỏ hoàn toàn các nguy cơ bị tấn công từ chối dịch vụ DoS",
           "Hỗ trợ container Docker tự động chuyển đổi từ đĩa cứng khối sang lưu trữ tệp"
         ],
@@ -473,7 +482,7 @@
       {
         id: 26,
         part: "part2",
-        q: "In thiết kế trung tâm dữ liệu đám mây, đơn vị mô-đun 'Pod vật lý' thường được cấu thành từ thành phần nào?",
+        q: "Trong thiết kế trung tâm dữ liệu đám mây, đơn vị mô-đun 'Pod vật lý' thường được cấu thành từ thành phần nào?",
         options: [
           "Một tập hợp gồm nhiều máy chủ Mainframe cổ điển kết nối vạn năng",
           "Một nhóm gồm từ 12 đến 16 tủ Rack thiết bị phần cứng tích hợp sẵn hệ thống nguồn, mạng và máy chủ làm mát đồng bộ",
@@ -593,7 +602,7 @@
         q: "Không gian danh nghĩa 'Network Namespace' trong Linux hỗ trợ container khía cạnh nào?",
         options: [
           "Cho phép container tự thay đổi cấu trúc đĩa cứng khối vật lý",
-          "Cần cho container giao diện mạng, cổng mạng và địa chỉ IP ảo độc lập, cách ly hoàn toàn với máy chủ và các container khác",
+          "Cấp cho container giao diện mạng, cổng mạng và địa chỉ IP ảo độc lập, cách ly hoàn toàn với máy chủ và các container khác",
           "Tự động mã hóa tệp tin nhị phân bằng thuật toán khóa đối xứng",
           "Kết nối container trực tiếp đến tủ chứa Pod trung tâm dữ liệu"
         ],
@@ -632,7 +641,7 @@
         q: "Từ khóa chỉ thị 'FROM' trong một tệp cấu hình Dockerfile dùng để làm gì?",
         options: [
           "Chỉ định danh sách các cổng mạng ảo container cần mở ra ngoài",
-          "Chỉ định Image nền cơ sở hoặc Hệ điều hành nền (Base OS) để bắt buộc xây dựng Image mới",
+          "Chỉ định Image nền cơ sở hoặc Hệ điều hành nền (Base OS) để bắt đầu xây dựng Image mới",
           "Thực thi một lệnh cài đặt thư viện phần mềm nhị phân",
           "Xác định vị trí thư mục lưu trữ đĩa cứng ảo trên thiết bị NAS"
         ],
@@ -917,7 +926,7 @@
       {
         id: 60,
         part: "part3",
-        q: "Mô hình IaC cấu hình kiểu 'Kéo' (Pull-based) có ưu điểm gì vượt trội so với mô hình Đẩy khi quy mô trung tâm dữ liệu mở rộng lớn?",
+        q: "Mô hình IaC cấu hình kiểu 'Kéo' (Pull-based) có ưu điểm gì vượt trội số với mô hình Đẩy khi quy mô trung tâm dữ liệu mở rộng lớn?",
         options: [
           "Không yêu cầu cài đặt bất kỳ ứng dụng nào trên máy chủ vệ tinh",
           "Khả năng mở rộng cực lớn, các máy chủ mục tiêu tự động kéo cấu hình về cài đặt khi khởi động mà không làm nghẽn máy chủ trung tâm",
@@ -930,7 +939,7 @@
       {
         id: 61,
         part: "part3",
-        q: "ĐnH vị triển khai cơ bản 'Pod' trong cụm Kubernetes (K8s) chứa đặc tính mạng nội bộ nào?",
+        q: "Đơn vị triển khai cơ bản 'Pod' trong cụm Kubernetes (K8s) chứa đặc tính mạng nội bộ nào?",
         options: [
           "Mỗi container bên trong Pod được cấp một địa chỉ IP vật lý riêng",
           "Các container bên trong Pod chia sẻ chung một địa chỉ IP ảo duy nhất và giao tiếp với nhau qua giao diện mạng localhost",
@@ -958,7 +967,7 @@
         part: "part3",
         q: "Thành phần 'API Server' (kube-apiserver) trong cụm điều phối Kubernetes đóng vai trò gì?",
         options: [
-          "Lưu trữ toàn bộ trạng thái cấu hình khóa-giá trị của hệ thống",
+          "Lưu trữ toàn bộ trạng thái cấu hình khóa-giá trị của hệ hệ thống",
           "Là cổng giao tiếp trung tâm duy nhất của Control Plane, tiếp nhận và xử lý mọi yêu cầu cấu hình bằng REST/HTTP từ người dùng và nút",
           "Chịu trách nhiệm trực tiếp trong việc phân chia tệp tin đầu vào",
           "Cấu hình các luật chuyển tiếp mạng ảo bằng cấu trúc iptables"
@@ -1000,10 +1009,10 @@
           "Định cấu hình bảng định tuyến gói tin bằng cách sửa đổi cấu trúc iptables",
           "Là tác nhân nền nhận chỉ thị từ API Server để quản lý vòng đời, khởi động và giám sát tình trạng các container trong Pod trên nút",
           "Thực hiện thuật toán đồng thuận Raft để đồng bộ hóa siêu dữ liệu",
-          "Sao lưu toàn bộ đĩa cứng ảo hóa lên hệ thống tệp tệp tin HDFS"
+          "Xóa bỏ đĩa cứng khối ảo hóa SAN khi container dừng"
         ],
         answer: 2,
-        explain: "Kubelet chạy trên từng Worker Node làm tác nhân liên lạc with Master, trực tiếp ra lệnh cho container runtime chạy container."
+        explain: "Kubelet chạy trên từng Worker Node làm tác nhân liên lạc với Master, trực tiếp ra lệnh cho container runtime chạy container."
       },
       {
         id: 67,
@@ -1021,7 +1030,7 @@
       {
         id: 68,
         part: "part3",
-        q: "Cơ chế tự sửa lỗi (Self-healing) của điều phối Kubernetes hoạt động theo cơ chế nào?",
+        q: "Tính năng tự sửa lỗi (Self-healing) của điều phối Kubernetes hoạt động theo cơ chế nào?",
         options: [
           "Tự động sửa lỗi cú pháp mã nguồn lập trình cho nhà phát triển",
           "Theo dõi tình trạng các container, tự động khởi động lại container bị lỗi và thay thế Pod khi nút Worker không phản hồi",
@@ -1298,7 +1307,7 @@
         part: "part4",
         q: "Đặc trưng kinh tế lớn nhất của mô hình Điện toán không máy chủ (Serverless / FaaS) đối với doanh nghiệp là gì?",
         options: [
-          "Doanh nghiệp được miễn phí hoàn toàn chi phí lưu trữ tệp tin đối tượng",
+          "Do doanh nghiệp được miễn phí hoàn toàn chi phí lưu trữ tệp tin đối tượng",
           "Khả năng co giãn tự động về không (Scale to zero) khi rảnh, doanh nghiệp chỉ trả tiền chính xác cho thời gian hàm thực thi tính bằng mili giây",
           "Loại bỏ hoàn toàn vai trò quản lý tài nguyên của bộ điều phối Kubernetes",
           "Tự động tăng tốc hiệu năng xử lý của card mạng thông minh Smart NIC"
@@ -1465,7 +1474,7 @@
       {
         id: 102,
         part: "part4",
-        q: "Trong kiến trúc Microservices, giao thức HTTP/REST thường sử dụng định dạng dữ liệu nào để truyền tải qua mạng lưới?",
+        q: "In kiến trúc Microservices, giao thức HTTP/REST thường sử dụng định dạng dữ liệu nào để truyền tải qua mạng lưới?",
         options: [
           "Định dạng nhị phân Protocol Buffers nhỏ gọn tốc độ cao",
           "Định dạng văn bản văn bản JSON hoặc XML dễ đọc nhưng tốn băng thông xử lý",
@@ -1613,7 +1622,7 @@
         q: "Chính sách bảo mật luồng công việc (Workflow Security) bảo vệ dữ liệu đám mây theo nguyên lý nào?",
         options: [
           "Bảo vệ dữ liệu bằng cách nhốt chúng trong một ổ đĩa cứng SAN cố định",
-          "Chính sách bảo mật và hạn ngạch truy cập luôn đi kèm với chính bản thân dữ liệu (Data-centric), ngay cả khi dữ liệu di chuyển khỏi đám mây về máy nhân viên",
+          "Chính sách bảo mật và hạn ngạch truy cập luôn đi kèm with chính bản thân dữ liệu (Data-centric), ngay cả khi dữ liệu di chuyển khỏi đám mây về máy nhân viên",
           "Tự động chạy các thuật toán Map song vị trí trên đĩa lưu trữ",
           "Loại bỏ hoàn toàn nhu cầu cấu hình tường lửa bằng phần mềm"
         ],
@@ -1718,8 +1727,6 @@
     let wrongCount = 0;
     let startTime = Date.now();
     let timerInterval = null;
-
-    // Bộ lưu trữ trạng thái đáp án đã chọn của người dùng cho từng câu hỏi (ngăn chọn lại)
     const userAnswers = {};
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1727,13 +1734,9 @@
     });
 
     function initQuiz() {
-      // Bắt đầu đồng hồ bấm giờ
       startTimer();
-
-      // Kết xuất danh sách câu hỏi mặc định (tất cả 120 câu)
       renderQuestions();
 
-      // Cấu hình trình xử lý sự kiện cho bộ lọc phân đoạn kiến thức
       document.getElementById("filter-select").addEventListener("change", (e) => {
         const val = e.target.value;
         if (val === "all") {
@@ -1746,10 +1749,8 @@
         showToast("Đã cập nhật danh mục câu hỏi ôn tập");
       });
 
-      // Trình xử lý nút Làm lại (Reset)
       document.getElementById("btn-reset-quiz").addEventListener("click", () => {
         resetStats();
-        // Xoá toàn bộ trạng thái đáp án đã lưu
         for (let key in userAnswers) delete userAnswers[key];
         startTime = Date.now();
         renderQuestions();
@@ -1786,7 +1787,6 @@
       document.getElementById("total-count-text").innerText = totalInPart;
       document.getElementById("completed-count-text").innerText = completed;
 
-      // Tính tỷ lệ phần trăm chính xác
       let accuracy = 0;
       if (completed > 0) {
         accuracy = Math.round((correctCount / completed) * 100);
@@ -1796,7 +1796,6 @@
       document.getElementById("accuracy-bar").style.width = `${accuracy}%`;
     }
 
-    // Hàm kết xuất danh sách câu hỏi trắc nghiệm ra DOM
     function renderQuestions() {
       const area = document.getElementById("questions-area");
       area.innerHTML = "";
@@ -1824,56 +1823,96 @@
 
         q.options.forEach((opt, oIdx) => {
           const optBtn = document.createElement("button");
-          // Sửa lỗi: Cấu hình lại toàn bộ hệ thống class, bổ sung cursor-pointer để hiển thị nút bấm được
-          optBtn.className = "w-full text-left px-4 py-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 hover:bg-slate-100 dark:hover:bg-slate-950/40 rounded-xl text-xs flex items-start space-x-3 transition-colors duration-150 text-slate-700 dark:text-slate-300 leading-relaxed cursor-pointer";
+          optBtn.type = "button";
           
+          // Sửa đổi cơ chế class: Sử dụng class tĩnh chuẩn của Tailwind, bổ sung hiệu ứng hover và trỏ chuột rõ ràng
+          let btnClass = "w-full text-left px-4 py-2.5 border rounded-xl text-xs flex items-start space-x-3 transition-colors duration-150 leading-relaxed cursor-pointer ";
+          
+          const savedAns = userAnswers[q.id];
+          if (savedAns !== undefined) {
+            btnClass += "cursor-default ";
+            if (oIdx === q.answer - 1) {
+              btnClass += "border-green-500 dark:border-green-600 bg-green-50/50 dark:bg-green-950/20 text-green-600 dark:text-green-400 font-semibold";
+            } else if (oIdx === savedAns) {
+              btnClass += "border-red-500 dark:border-red-600 bg-red-50/50 dark:bg-red-950/20 text-red-600 dark:text-red-400";
+            } else {
+              btnClass += "border-slate-200 dark:border-slate-800 bg-slate-50/20 text-slate-400 dark:text-slate-600";
+            }
+          } else {
+            btnClass += "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 hover:bg-indigo-50 hover:border-indigo-300 dark:hover:bg-indigo-950/30 dark:hover:border-indigo-900 text-slate-700 dark:text-slate-300";
+          }
+          
+          optBtn.className = btnClass;
           optBtn.innerHTML = `
             <span class="font-mono font-bold text-indigo-500 shrink-0">${prefixes[oIdx]}.</span>
             <span>${opt}</span>
           `;
 
-          const savedAns = userAnswers[q.id];
-          if (savedAns !== undefined) {
-            optBtn.disabled = true;
-            optBtn.classList.remove("hover:bg-slate-100", "dark:hover:bg-slate-950/40", "cursor-pointer");
-            optBtn.classList.add("cursor-default");
-            
-            if (oIdx === q.answer - 1) {
-              optBtn.className += " border-green-500 dark:border-green-600 bg-green-50/50 dark:bg-green-950/20 text-green-600 dark:text-green-400 font-semibold";
-            } else if (oIdx === savedAns) {
-              optBtn.className += " border-red-500 dark:border-red-600 bg-red-50/50 dark:bg-red-950/20 text-red-600 dark:text-red-400";
-            }
-            
-            document.getElementById(`explain-box-${q.id}`).classList.remove("hidden");
-          } else {
-            // Sửa lỗi: Gắn trình lắng nghe click sạch sẽ, không bị xung đột class
-            optBtn.onclick = () => {
-              handleOptionClick(q, oIdx);
-            };
+          // Thay thế hoàn toàn bằng trình xử lý trực tiếp thay đổi lớp giao diện (DOM Style Mutation) không cần chờ tải lại trang
+          if (savedAns === undefined) {
+            optBtn.addEventListener("click", function(e) {
+              e.preventDefault();
+              e.stopPropagation();
+              handleOptionSelection(q, oIdx, this);
+            });
           }
 
           optionsBox.appendChild(optBtn);
         });
-      });
 
-      updateDashboard();
+        // Giữ lại trạng thái mở hộp giải thích nếu câu hỏi đã được làm
+        if (userAnswers[q.id] !== undefined) {
+          document.getElementById(`explain-box-${q.id}`).classList.remove("hidden");
+        }
+      });
     }
 
-    function handleOptionClick(question, selectedIndex) {
-      if (userAnswers[question.id] !== undefined) return; // Bảo vệ chống kích song song
+    // Hàm kích hoạt thay đổi màu trực tiếp thời gian thực khi nhấp chuột
+    function handleOptionSelection(question, selectedIndex, clickedElement) {
+      if (userAnswers[question.id] !== undefined) return; // Khoá chống chọn trùng
 
       userAnswers[question.id] = selectedIndex;
+      const optionsBox = document.getElementById(`options-box-${question.id}`);
+      const buttons = optionsBox.getElementsByTagName("button");
+      const correctIndex = question.answer - 1;
 
-      const isCorrect = selectedIndex === question.answer - 1;
+      // Duyệt qua toàn bộ 4 nút đáp án của câu hỏi để đổi màu trực tiếp
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        btn.disabled = true;
+        // Loại bỏ các class hover và trỏ chuột
+        btn.classList.remove("hover:bg-indigo-50", "hover:border-indigo-300", "dark:hover:bg-indigo-950/30", "dark:hover:border-indigo-900", "cursor-pointer");
+        btn.classList.add("cursor-default");
+
+        if (i === correctIndex) {
+          // Tô màu xanh lá cho đáp án đúng
+          btn.classList.remove("border-slate-200", "dark:border-slate-800", "bg-slate-50/50", "dark:bg-slate-950/20");
+          btn.classList.add("border-green-500", "dark:border-green-600", "bg-green-50/50", "dark:bg-green-950/20", "text-green-600", "dark:text-green-400", "font-semibold");
+        } else if (i === selectedIndex) {
+          // Tô màu đỏ cho đáp án sai người dùng bấm phải
+          btn.classList.remove("border-slate-200", "dark:border-slate-800", "bg-slate-50/50", "dark:bg-slate-950/20");
+          btn.classList.add("border-red-500", "dark:border-red-600", "bg-red-50/50", "dark:bg-red-950/20", "text-red-600", "dark:text-red-400");
+        } else {
+          // Làm mờ các đáp án không được chọn còn lại
+          btn.classList.add("opacity-50");
+        }
+      }
+
+      // Hiển thị ngay hộp giải thích nguyên lý đám mây
+      const explainBox = document.getElementById(`explain-box-${question.id}`);
+      explainBox.classList.remove("hidden");
+
+      // Cập nhật điểm số thống kê nội bộ
+      const isCorrect = selectedIndex === correctIndex;
       if (isCorrect) {
         correctCount++;
         showToast(`Câu ${question.id}: ĐÚNG! Chúc mừng bạn.`);
       } else {
         wrongCount++;
-        showToast(`Câu ${question.id}: SAI! Hãy xem giải thích để hiểu bản chất đám mây.`);
+        showToast(`Câu ${question.id}: SAI! Hãy xem giải thích để học nguyên lý.`);
       }
 
-      renderQuestions();
+      updateDashboard();
     }
 
     function showToast(text) {
