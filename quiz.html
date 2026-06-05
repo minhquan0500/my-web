@@ -4,8 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hệ Thống Trắc Nghiệm Điện Toán Đám Mây 120 Câu</title>
-  <!-- Nạp thư viện Tailwind CSS phục vụ giao diện -->
+  <title>Hệ Thống Trắc Nghiệm Điện Toán Đám Mây 120 Câu - Cập Nhật</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -52,7 +51,6 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans h-screen w-screen flex flex-col bg-grid overflow-hidden">
 
-  <!-- Thanh tiêu đề điều khiển phía trên -->
   <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md flex items-center justify-between px-6 z-20 shrink-0 shadow-sm">
     <div class="flex items-center space-x-3">
       <div class="p-2 bg-indigo-600 rounded-lg text-white">
@@ -66,9 +64,8 @@
       </div>
     </div>
 
-    <!-- Bộ lọc bài học nhanh -->
     <div class="flex items-center space-x-3">
-      <select id="filter-select" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <select id="filter-select" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-full text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
         <option value="all">Tất cả 120 câu hỏi tổng hợp</option>
         <option value="part1">Phần I: Khái niệm & Động lực (Câu 1-25)</option>
         <option value="part2">Phần II: Hạ tầng & Ảo hóa (Câu 26-55)</option>
@@ -85,28 +82,22 @@
     </div>
   </header>
 
-  <!-- Khung nội dung ứng dụng tách đôi -->
   <div class="flex-1 flex overflow-hidden">
     
-    <!-- Bên trái: Danh sách câu hỏi cuộn dọc -->
     <div class="flex-1 h-full overflow-y-auto px-8 py-10" id="quiz-scroll-container">
       <div class="max-w-3xl mx-auto space-y-6" id="questions-area">
-        <!-- Vùng hiển thị câu hỏi do JavaScript nạp động -->
-      </div>
+        </div>
     </div>
 
-    <!-- Bên phải: Bảng điều khiển và kết quả (Dashboard) -->
     <div class="w-80 border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 h-full p-6 flex flex-col justify-between shrink-0 shadow-lg">
       <div class="space-y-6">
         <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-2">TIẾN TRÌNH ÔN TẬP</div>
         
-        <!-- Đồng hồ bấm giờ -->
         <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-100 dark:border-slate-900">
           <span class="text-xs font-semibold text-slate-500">Thời gian làm bài:</span>
           <span id="timer-text" class="font-mono font-bold text-sm text-indigo-600 dark:text-indigo-400">00:00:00</span>
         </div>
 
-        <!-- Các chỉ số thống kê kết quả -->
         <div class="grid grid-cols-2 gap-3">
           <div class="p-3 bg-green-50/50 dark:bg-green-950/10 border border-green-100 dark:border-green-950 rounded-xl text-center">
             <div class="text-[10px] font-bold text-green-600 uppercase tracking-wider">Đúng</div>
@@ -140,7 +131,6 @@
         </div>
       </div>
 
-      <!-- Các nút điều hướng nhanh -->
       <div class="space-y-2">
         <button id="btn-reset-quiz" class="w-full py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition-colors">
           Làm Lại Từ Đầu
@@ -151,7 +141,6 @@
   </div>
 
   <script>
-    /* STREAMING_CHUNK: Tạo lập cơ sở dữ liệu gồm 120 câu hỏi trắc nghiệm chuyên sâu... */
     const quizDatabase = [
       // === PHẦN I: KHÁI NIỆM & ĐỘNG LỰC (CÂU 1 - 25) ===
       {
@@ -164,7 +153,7 @@
           "Dịch chuyển từ tính toán phân tán Cluster sang tính toán tập trung Mainframe cổ điển",
           "Dịch chuyển toàn bộ cơ sở dữ liệu SQL sang kiến trúc phi quan hệ NoSQL"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Điện toán đám mây là cuộc cách mạng dịch chuyển CNTT từ dạng 'sản phẩm' (doanh nghiệp tự mua phần cứng, tự vận hành) sang dạng 'dịch vụ' (thuê tài nguyên từ bên thứ ba và trả tiền theo mức sử dụng)."
       },
       {
@@ -177,7 +166,7 @@
           "Điện áp dòng điện cung cấp cho trung tâm dữ liệu bị sụt giảm nghiêm trọng khi chạy các tác vụ đồ họa lớn",
           "Sự mất mát dữ liệu ngẫu nhiên khi bộ nhớ RAM hoạt động ở tần số vượt quá 400MHz"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Bức tường năng lượng (Power Wall) chỉ giới hạn vật lý khi mật độ bóng bán dẫn quá cao, nhiệt lượng tỏa ra tỷ lệ thuận với bình phương xung nhịp đồng hồ, khiến nhà sản xuất không thể tăng xung nhịp đơn nhân mà phải chuyển sang đa nhân."
       },
       {
@@ -190,7 +179,7 @@
           "Kiến trúc cụm máy tính thương mại song song (Cluster Architecture)",
           "Kiến trúc mạng ngang hàng Peer-to-Peer"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Kiến trúc cụm máy tính Cluster sử dụng các thiết bị thương mại giá rẻ (commodity servers) kết nối qua mạng để đạt hiệu năng tương đương siêu máy tính với chi phí rẻ hơn rất nhiều."
       },
       {
@@ -203,7 +192,7 @@
           "Bộ cân bằng tải (Load Balancer)",
           "Thiết bị Gateway biên dịch giao thức mạng"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Bộ cân bằng tải (Load Balancer) chia tách lưu lượng yêu cầu lớn đồng thời đến một tập hợp các máy chủ chạy song song, giúp ứng dụng web mở rộng quy mô."
       },
       {
@@ -216,7 +205,7 @@
           "Đo lường dịch vụ (Measured service)",
           "Truy cập mạng rộng rãi (Broad network access)"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Tự phục vụ theo nhu cầu (On-demand self-service) cho phép người dùng tự cấp phát động tài nguyên (như VM, lưu trữ) qua giao diện phần mềm mà không cần con người can thiệp."
       },
       {
@@ -229,8 +218,8 @@
           "IaaS (Infrastructure as a Service)",
           "DaaS (Desktop as a Service)"
         ],
-        answer: 2,
-        explain: "IaaS cấp quyền kiểm soát thấp nhất ở mức hạ tầng (máy ảo, lưu trữ khối, mạng), cho phép người dùng tự chọn và cài đặt Hệ điều hành cùng các phần mềm phụ thuộc."
+        answer: 3,
+        explain: "IaaS cấp quyền kiểm soát ở mức hạ tầng (máy ảo, lưu trữ khối, mạng), cho phép người dùng tự chọn và cài đặt Hệ điều hành cùng các phần mềm phụ thuộc."
       },
       {
         id: 7,
@@ -242,7 +231,7 @@
           "Mô hình SaaS",
           "Mô hình DaaS"
         ],
-        answer: 1,
+        answer: 2,
         explain: "PaaS cung cấp sẵn nền tảng và môi trường thực thi (như trình biên dịch, cơ sở dữ liệu), giúp lập trình viên bỏ qua công đoạn quản trị hạ tầng và hệ điều hành."
       },
       {
@@ -255,7 +244,7 @@
           "Cho phép can thiệp vào bảng định tuyến dữ liệu của thiết bị Leaf-Spine",
           "Hỗ trợ viết mã nguồn kiểm thử toán học bằng đặc tả TLA+"
         ],
-        answer: 1,
+        answer: 2,
         explain: "SaaS lưu trữ dữ liệu tập trung trên đám mây, giúp người dùng truy cập từ mọi thiết bị (Thin client) mà không gặp lỗi không đồng bộ dữ liệu phiên bản như phần mềm cài cục bộ."
       },
       {
@@ -268,7 +257,7 @@
           "Hybrid Cloud",
           "Multi-Cloud"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Private Cloud là đám mây dùng riêng, được tổ chức xây dựng nội bộ sau bức tường lửa để kiểm soát an toàn và tuân thủ các quy định pháp lý nghiêm ngặt."
       },
       {
@@ -281,7 +270,7 @@
           "Hành động mã hóa dữ liệu hàng loạt để tránh bị cơ quan chính phủ điều tra",
           "Hành động bẻ gãy các chu kỳ phụ thuộc vòng lặp giữa các microservices"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Cloud bursting cho phép doanh nghiệp tận dụng hạ tầng Public Cloud để gánh đỡ lượng tải đỉnh điểm khi năng lực của Private Cloud nội bộ bị quá tải."
       },
       {
@@ -294,7 +283,7 @@
           "Khi hệ điều hành máy chủ bị lỗi màn hình xanh chết chóc",
           "Khi NameNode của hệ thống Hadoop bị mất kết nối với các DataNode"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Vendor Lock-in là tình trạng doanh nghiệp phụ thuộc chặt chẽ vào các công nghệ độc quyền của một nhà cung cấp đám mây, gây khó khăn cho việc di trú."
       },
       {
@@ -307,7 +296,7 @@
           "Hyperscalers",
           "Automation Remediators"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Hyperscalers là thuật ngữ chỉ các nhà cung cấp dịch vụ đám mây quy mô khổng lồ, dẫn đầu thị trường về năng lực hạ tầng và vốn đầu tư công nghệ."
       },
       {
@@ -320,7 +309,7 @@
           "Tính năng khởi tạo nhanh chóng máy ảo",
           "Khả năng liên kết với thiết bị lưu trữ dạng khối SAN"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Ảo hóa đảm bảo tính cô lập logic (Logical isolation), nghĩa là các máy ảo chia sẻ phần cứng vật lý nhưng hoàn toàn không thể can thiệp hay đọc bộ nhớ của nhau."
       },
       {
@@ -333,7 +322,7 @@
           "Loại bỏ nhu cầu sử dụng mạng ảo VXLAN trong trung tâm dữ liệu",
           "Tự động biên dịch mã nguồn Java sang tệp nhị phân MapReduce"
         ],
-        answer: 1,
+        answer: 2,
         explain: "DaaS truyền giao diện máy tính ảo từ đám mây tới thiết bị mỏng của người dùng, giúp đồng bộ hóa toàn bộ ứng dụng và tệp tin làm việc của nhân viên."
       },
       {
@@ -346,7 +335,7 @@
           "Bắt buộc phải sử dụng các bộ chuyển mạch Leaf-Spine đắt đỏ",
           "Loại bỏ hoàn toàn vai trò kiểm soát của kỹ sư DevOps"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Chuyển CAPEX thành OPEX giúp doanh nghiệp loại bỏ gánh nặng chi phí mua phần cứng ban đầu, chỉ trả tiền cho những gì thực sự dùng, tối ưu hóa tài chính."
       },
       {
@@ -359,7 +348,7 @@
           "Mainframe là một hệ thống máy chủ nguyên khối đắt tiền dùng cơ chế chia sẻ thời gian (Time-sharing), không có tính co giãn co rút động linh hoạt như Đám mây",
           "Mainframe bắt buộc phải sử dụng hệ thống lưu trữ dạng đối tượng Object Storage"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Mainframe sử dụng cơ chế phân chia thời gian tập trung trên một phần cứng đắt tiền cố định, trong khi Đám mây co giãn linh hoạt trên bể tài nguyên phân tán."
       },
       {
@@ -372,7 +361,7 @@
           "Không thể sử dụng ngôn ngữ lập trình Python để viết mã nguồn",
           "Hệ thống tệp phân tán HDFS không cho phép sao lưu dữ liệu sang đám mây khác"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Thách thức của Multi-cloud là sự thiếu đồng nhất về API và công nghệ giữa các đám mây công cộng, đòi hỏi doanh nghiệp phải viết thêm mã nguồn cầu nối phức tạp."
       },
       {
@@ -385,7 +374,7 @@
           "Họ ép buộc khách hàng phải sử dụng các thiết bị Smart NIC tự chế",
           "Sử dụng thuật toán MapReduce để cắt giảm tiền lương của kỹ sư"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Lợi thế kinh tế theo quy mô (Economy of scale) giúp nhà cung cấp đám mây lớn tối ưu hóa chi phí mua sắm hạ tầng và chia sẻ chi phí vận hành cho bể khách hàng lớn."
       },
       {
@@ -398,7 +387,7 @@
           "Các trang web thương mại điện tử chuyên bán hàng theo mùa",
           "Các nhà phát triển ứng dụng trò chơi di động có lượng tải biến động liên tục"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Private Cloud phù hợp cho các khối ngành nhạy cảm về dữ liệu và luật pháp, nơi dữ liệu bắt buộc phải nằm trong ranh giới kiểm soát của tổ chức."
       },
       {
@@ -407,11 +396,11 @@
         q: "Tại sao tính linh hoạt co giãn (Elasticity) của đám mây giúp các công ty khởi nghiệp giảm thiểu rủi ro kinh doanh?",
         options: [
           "Vì đám mây tự động viết mã nguồn ứng dụng thay cho lập trình viên",
-          "Doanh nghiệp có thể bắt đầu với quy mô hạ tầng cực nhỏ, sau đó tự động mở rộng khi có nhiều khách hàng và co rút lại để giảm chi phí nếu kinh doanh sa sút",
+          "Doanh nghiệp có thể bắt đầu with quy mô hạ tầng cực nhỏ, sau đó tự động mở rộng khi có nhiều khách hàng và co rút lại để giảm chi phí nếu kinh doanh sa sút",
           "Vì đám mây loại bỏ hoàn toàn các nguy cơ bị tấn công từ chối dịch vụ DoS",
           "Hỗ trợ container Docker tự động chuyển đổi từ đĩa cứng khối sang lưu trữ tệp"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Tính co giãn nhanh chóng giúp doanh nghiệp khởi nghiệp tránh được việc mua phần cứng dư thừa lãng phí, co giãn nhịp nhàng theo nhu cầu thực tế."
       },
       {
@@ -424,7 +413,7 @@
           "Phần mềm quản lý máy ảo hypervisor",
           "Trình biên dịch mã nguồn P4 mạng ảo"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Hypervisor (VMM) là lớp phần mềm quản lý trực tiếp phần cứng vật lý, chịu trách nhiệm phân chia tài nguyên và cô lập máy ảo."
       },
       {
@@ -437,7 +426,7 @@
           "Diễn ra tập trung trên hệ thống máy chủ của trung tâm dữ liệu đám mây",
           "Diễn ra trên bộ nhớ đệm ảo hóa của giao thức mạng VXLAN"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Kiến trúc mỏng (Thin client) đẩy toàn bộ các tác vụ tính toán nặng và lưu trữ tệp về trung tâm dữ liệu đám mây, thiết bị khách chỉ nhận diện giao diện."
       },
       {
@@ -450,7 +439,7 @@
           "Hệ thống tệp HDFS tự động nhân bản dữ liệu ra 3 bản sao ở các nước khác nhau",
           "Sử dụng ngôn ngữ cấu hình IaC để xóa bỏ tài khoản người dùng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Multi-tenancy cho phép nhà cung cấp đám mây tối ưu hóa phần cứng bằng cách gom tài nguyên lại phục vụ nhiều khách hàng (tenants) cách biệt logic."
       },
       {
@@ -463,7 +452,7 @@
           "Tự động dịch chuyển mã nguồn Python sang hệ quản trị cơ sở dữ liệu MySQL",
           "Hợp nhất mạng tệp NAS với cấu trúc lưu trữ khối SAN vật lý"
         ],
-        answer: 1,
+        answer: 2,
         explain: "AIOps tự động phân tích siêu dữ liệu và log hệ thống ở quy mô lớn để chẩn đoán nguyên nhân gốc rễ sự cố trung tâm dữ liệu phức tạp liên đới."
       },
       {
@@ -476,7 +465,7 @@
           "Mô hình bắt buộc phải xóa bỏ toàn bộ hệ thống lưu trữ hướng byte",
           "Triết lý thiết kế ứng dụng mệnh lệnh thay thế hoàn toàn cho ứng dụng khai báo"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Xu hướng dịch chuyển đám mây thể hiện sự quay lại của mô hình tập trung hóa hạ tầng (Data center) để tối ưu công suất và quản lý chuyên nghiệp."
       },
 
@@ -484,14 +473,14 @@
       {
         id: 26,
         part: "part2",
-        q: "Trong thiết kế trung tâm dữ liệu đám mây, đơn vị mô-đun 'Pod vật lý' thường được cấu thành từ thành phần nào?",
+        q: "In thiết kế trung tâm dữ liệu đám mây, đơn vị mô-đun 'Pod vật lý' thường được cấu thành từ thành phần nào?",
         options: [
           "Một tập hợp gồm nhiều máy chủ Mainframe cổ điển kết nối vạn năng",
           "Một nhóm gồm từ 12 đến 16 tủ Rack thiết bị phần cứng tích hợp sẵn hệ thống nguồn, mạng và máy chủ làm mát đồng bộ",
           "Hệ thống tệp phân tán HDFS kết hợp với cơ chế Map do NameNode quản lý",
           "Một chuỗi các container Docker chạy mã nguồn phi trạng thái"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Pod vật lý là khối mô-đun chuẩn hóa trong thiết kế Data center gồm từ 12-16 tủ rack giúp nhà cung cấp dễ lắp đặt và mở rộng hạ tầng."
       },
       {
@@ -504,7 +493,7 @@
           "Tắt toàn bộ hệ thống đèn chiếu sáng trong phòng máy",
           "Cấu hình giao thức mạng VXLAN chặn gói tin IP"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Cấu trúc hành lang nóng/lạnh cách ly khí lạnh cấp vào mặt trước máy chủ và khí nóng thoát ra ở mặt sau tủ rack để tối ưu hóa làm mát."
       },
       {
@@ -517,7 +506,7 @@
           "Tự động nén tệp tin hình ảnh đa chiều trong bể chứa Buckets",
           "Hỗ trợ di trú nóng máy ảo không cần card mạng hỗ trợ"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Kiến trúc Leaf-Spine kết nối toàn bộ Leaf với các Spine switch giúp triệt tiêu điểm nghẽn cổ chai cho luồng lưu lượng Đông-Tây nội bộ."
       },
       {
@@ -530,7 +519,7 @@
           "Thay thế hoàn toàn vai trò quản lý siêu dữ liệu của NameNode",
           "Cho phép container Docker chạy không cần không gian danh nghĩa Linux"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Smart NIC chứa chip xử lý chuyên dụng giúp giải phóng CPU máy chủ khỏi các tác vụ mạng và mã hóa tốn tài nguyên tính toán."
       },
       {
@@ -543,7 +532,7 @@
           "Mô phỏng phần mềm (Emulation)",
           "Ảo hóa cấp độ hệ điều hành Container"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Cận ảo hóa yêu cầu chỉnh sửa nhân HĐH khách để chuyển lệnh đặc quyền thành các lệnh gọi Hypervisor (Hypercalls) nhằm đạt hiệu năng cao."
       },
       {
@@ -556,7 +545,7 @@
           "Ứng dụng cổng điều phối dịch vụ Service Mesh Proxy",
           "Xóa bỏ hoàn toàn các không gian danh nghĩa cấp độ tiến trình"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Ảo hóa toàn phần tận dụng tập lệnh ảo hóa phần cứng (Ring -1) giúp chạy HĐH khách nguyên bản đạt tốc độ xử lý cận bản xứ."
       },
       {
@@ -569,7 +558,7 @@
           "Cấu hình lại địa chỉ IP tĩnh bằng bộ điều khiển mạng SDN Controller",
           "Xóa bỏ các tệp tin lưu trữ tạm thời trong thư mục container"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Giai đoạn Pre-copy thực hiện sao chép RAM sang máy chủ đích khi máy ảo vẫn chạy, giúp giảm tối đa thời gian downtime sau đó."
       },
       {
@@ -582,7 +571,7 @@
           "Kéo dài vĩnh viễn cho đến khi bộ điều khiển mạng OpenFlow ra lệnh mở",
           "Kéo dài vài phút để biên dịch lại mã nguồn ứng dụng Java"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Stop-and-copy chỉ tạm dừng máy ảo trong tích tắc (vài mili giây) để đồng bộ trạng thái thanh ghi và các trang RAM bị biến động cuối cùng."
       },
       {
@@ -595,7 +584,7 @@
           "Hệ thống tệp phân tán hướng khối HDFS",
           "Mô hình băm đồ thị định hướng của đặc tả TLA+"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Container sử dụng tính năng Namespaces của nhân Linux để cách ly môi trường mạng, tệp tin, tiến trình và cgroups để giới hạn phần cứng."
       },
       {
@@ -604,11 +593,11 @@
         q: "Không gian danh nghĩa 'Network Namespace' trong Linux hỗ trợ container khía cạnh nào?",
         options: [
           "Cho phép container tự thay đổi cấu trúc đĩa cứng khối vật lý",
-          "Cấp cho container giao diện mạng, cổng mạng và địa chỉ IP ảo độc lập, cách ly hoàn toàn với máy chủ và các container khác",
+          "Cần cho container giao diện mạng, cổng mạng và địa chỉ IP ảo độc lập, cách ly hoàn toàn với máy chủ và các container khác",
           "Tự động mã hóa tệp tin nhị phân bằng thuật toán khóa đối xứng",
           "Kết nối container trực tiếp đến tủ chứa Pod trung tâm dữ liệu"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Network Namespace cách ly hoàn toàn tầng mạng giúp mỗi container có không gian cổng mạng (Port) và IP ảo riêng không xung đột với host."
       },
       {
@@ -619,9 +608,9 @@
           "Để bắt buộc người dùng phải sử dụng hệ thống lưu trữ đĩa khối SAN",
           "Giúp các Image khác nhau có thể tái sử dụng các lớp nền hệ thống dùng chung (như lớp Base OS), tiết kiệm bộ nhớ lưu trữ và tăng tốc độ tải",
           "Để triệt tiêu các luồng giao thông mạng Đông-Tây trong Data Center",
-          "Nhằm phục vụ cho việc lập lịch tính toán của NameNode"
+          "Nhằm phục vụ cho việc tính toán song vị trí của NameNode"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Thiết kế phân lớp (Layered) của Docker giúp tiết kiệm tài nguyên lưu trữ tối đa nhờ cơ chế chia sẻ các lớp tệp tin cơ sở dùng chung."
       },
       {
@@ -634,7 +623,7 @@
           "Khả năng giao tiếp qua giao thức mạng OpenFlow",
           "Khả năng gắn kết tự động đĩa khối bằng giao thức NFS"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Cấu trúc ảnh chỉ đọc không thể thay đổi (Immutable) giúp loại bỏ hoàn toàn lỗi cấu hình môi trường khi mang sang máy chủ mới."
       },
       {
@@ -643,11 +632,11 @@
         q: "Từ khóa chỉ thị 'FROM' trong một tệp cấu hình Dockerfile dùng để làm gì?",
         options: [
           "Chỉ định danh sách các cổng mạng ảo container cần mở ra ngoài",
-          "Chỉ định Image nền cơ sở hoặc Hệ điều hành nền (Base OS) để bắt đầu xây dựng Image mới",
+          "Chỉ định Image nền cơ sở hoặc Hệ điều hành nền (Base OS) để bắt buộc xây dựng Image mới",
           "Thực thi một lệnh cài đặt thư viện phần mềm nhị phân",
           "Xác định vị trí thư mục lưu trữ đĩa cứng ảo trên thiết bị NAS"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Chỉ thị `FROM` luôn đứng đầu Dockerfile để khai báo ảnh nền hệ thống (Base OS hoặc Base Image) làm gốc xây dựng."
       },
       {
@@ -660,7 +649,7 @@
           "Xác định đường dẫn phân vùng đĩa hội tụ HCI vật lý",
           "Khai báo các biến trạng thái thời gian cho kiểm định toán học"
         ],
-        answer: 1,
+        answer: 2,
         explain: "`ENTRYPOINT` xác định câu lệnh hoặc tiến trình chính hệ thống sẽ chạy và duy trì khi Container được kích hoạt."
       },
       {
@@ -673,7 +662,7 @@
           "Làm tăng độ trễ của luồng giao thông mạng hướng Bắc-Nam",
           "Không tương thích với các máy chủ chạy nhân HĐH Linux"
         ],
-        answer: 1,
+        answer: 2,
         explain: "VLAN truyền thống bị nghẽn quy mô do giới hạn trường định danh 12-bit chỉ tạo được tối đa 4096 không gian mạng ảo cô lập."
       },
       {
@@ -686,7 +675,7 @@
           "Bắt buộc sử dụng các bộ cân bằng tải phân tầng ba mức",
           "Sử dụng ngôn ngữ cấu hình mạng P4 để dịch chuyển tiến trình máy ảo"
         ],
-        answer: 1,
+        answer: 2,
         explain: "VXLAN đóng gói gói tin Ethernet trong gói tin UDP/IP giúp tạo lập hơn 16 triệu định danh mạng ảo trên cùng hạ tầng vật lý."
       },
       {
@@ -699,7 +688,7 @@
           "Bắt buộc phải lưu trữ bảng siêu dữ liệu định tuyến trên máy chủ NameNode",
           "Sử dụng quy trình triển khai liên tục Blue/Green để cấu hình switch"
         ],
-        answer: 1,
+        answer: 2,
         explain: "SDN tách biệt Control Plane giúp quản trị điều khiển cấu hình toàn bộ mạng lưới tập trung thông qua phần mềm thông minh."
       },
       {
@@ -712,7 +701,7 @@
           "Tự động tính toán chu kỳ tải đỉnh điểm của luồng Bắc-Nam",
           "Đóng gói tệp tin nhị phân thành container Docker chỉ đọc"
         ],
-        answer: 1,
+        answer: 2,
         explain: "OpenFlow là giao thức mở tiêu chuẩn giúp điều khiển luồng dữ liệu từ SDN Controller xuống các thiết bị phần cứng tầng dưới."
       },
       {
@@ -725,7 +714,7 @@
           "Trừu tượng hóa hướng khóa-giá trị (Key-value)",
           "Trừu tượng hóa đồ thị topo mạng định hướng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "NAS cung cấp trừu tượng hóa hướng tệp (File-oriented), cho phép chia sẻ không gian thư mục qua mạng tệp dùng chung như NFS."
       },
       {
@@ -738,7 +727,7 @@
           "Trừu tượng hóa hướng đối tượng thông qua giao thức HTTP",
           "Trừu tượng hóa tập hợp các chỉ thị mệnh lệnh hệ thống"
         ],
-        answer: 1,
+        answer: 2,
         explain: "SAN hoạt động ở mức thấp hướng khối (Block-oriented) cố định, cung cấp các khối ổ đĩa ảo nguyên bản cho hệ điều hành."
       },
       {
@@ -751,7 +740,7 @@
           "Sử dụng máy chủ NameNode để quản lý phân vùng đĩa khối SAN",
           "Loại bỏ hoàn toàn không gian danh nghĩa Mount Namespace khỏi nhân Linux"
         ],
-        answer: 1,
+        answer: 2,
         explain: "HCI hội tụ năng lực tính toán và lưu trữ đĩa cứng trực tiếp trên một node máy chủ phần cứng thương mại để giảm độ trễ mạng."
       },
       {
@@ -764,7 +753,7 @@
           "Giao thức ánh xạ khối đĩa ảo SAN",
           "Giao thức đóng gói gói tin VXLAN"
         ],
-        answer: 1,
+        answer: 2,
         explain: "NFS là giao thức chia sẻ mạng tệp hướng byte phổ biến giúp container ghi dữ liệu bền vững ra thiết bị lưu trữ NAS."
       },
       {
@@ -777,7 +766,7 @@
           "Tự động chạy các thuật toán Map song vị trí trên đĩa cứng",
           "Loại bỏ nhu cầu sử dụng các bộ chuyển mạch tủ rack ToR"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Object Storage vượt trội nhờ khả năng lưu trữ phi cấu trúc vô hạn, định danh qua khóa duy nhất và gọi dữ liệu qua giao thức HTTP."
       },
       {
@@ -790,7 +779,7 @@
           "Vì hệ điều hành khách không có trình điều khiển tương thích với khối",
           "Do NameNode bắt buộc phải nhân bản đĩa khối ra làm 3 bản sao"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Lưu trữ khối từ xa (SAN) yêu cầu truyền gói tin I/O qua hạ tầng mạng trung tâm dữ liệu, tạo ra độ trễ truyền dẫn mạng cố định."
       },
       {
@@ -803,7 +792,7 @@
           "Dữ liệu luôn được lưu trữ tạm thời trong bộ nhớ RAM của container",
           "Mọi tệp dữ liệu lớn bắt buộc phải đóng gói thành tệp ảnh Docker"
         ],
-        answer: 1,
+        answer: 2,
         explain: "HDFS tối ưu cho triết lý 'Ghi một lần, Đọc nhiều lần' giúp tăng tốc thông lượng đọc tuần tự khối dữ liệu quy mô lớn."
       },
       {
@@ -816,7 +805,7 @@
           "Để thay thế vai trò điều khiển luồng dữ liệu của bộ xử lý Smart NIC",
           "Để tự động dịch chuyển mã nguồn cấu hình IaC sang ngôn ngữ P4"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Virtual Switch (như Open vSwitch) chạy bằng phần mềm trong nhân HĐH để định tuyến gói tin cục bộ giữa các ứng dụng/VM dùng chung một host."
       },
       {
@@ -829,7 +818,7 @@
           "Làm giảm băng thông truyền dữ liệu hướng Đông-Tây của Pod",
           "Container không thể giao tiếp được với tiến trình daemon 'dockerd'"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Đĩa cứng nội bộ Container có tính chất tạm thời, dữ liệu ghi vào sẽ biến mất hoàn toàn khi container kết thúc vòng đời."
       },
       {
@@ -842,7 +831,7 @@
           "Giao thức chuyển đổi mạng tệp dùng chung NFS",
           "Giao thức kiểm toán truy cập đặc quyền PAM"
         ],
-        answer: 1,
+        answer: 2,
         explain: "VXLAN sử dụng cơ chế IP Multicast để nhân bản và chuyển tiếp gói tin hiệu quả đến nhóm máy chủ đích chứa VM thuộc mạng ảo."
       },
       {
@@ -855,7 +844,7 @@
           "Mã hóa các gói tin Ethernet lớp 2 thành lớp 3",
           "Sao lưu siêu dữ liệu tệp tin lên máy chủ NameNode"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Tính năng cgroups quản lý hạn ngạch phần cứng, ngăn chặn một container chiếm dụng quá mức tài nguyên CPU/RAM của host."
       },
       {
@@ -868,11 +857,10 @@
           "Vì nó gộp mạng lưu trữ tệp NAS vào mạng lưu trữ khối SAN",
           "Nhờ khả năng biên dịch trực tiếp đặc tả khai báo thành mã máy"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Smart NIC gánh bớt tác vụ xử lý tiêu tốn tài nguyên mạng để CPU máy chủ tập trung hoàn toàn vào logic tính toán ứng dụng."
       },
 
-      /* STREAMING_CHUNK: Tạo lập dữ liệu cho Phần III - Tự Động Hóa & Điều Phối... */
       // === PHẦN III: TỰ ĐỘNG HÓA VÀ ĐIỀU PHỐI (CÂU 56 - 75) ===
       {
         id: 56,
@@ -884,7 +872,7 @@
           "Sử dụng học máy để tìm ra nguyên nhân gốc rễ của sự cố hệ thống",
           "Xây dựng đồ thị định hướng kiểm tra chu kỳ phụ thuộc vòng lặp"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Cấp độ 2 tập trung vào việc tự động hóa hoạt động thu thập thông số hiệu năng phần cứng, mạng và kích hoạt cảnh báo ngưỡng."
       },
       {
@@ -897,7 +885,7 @@
           "Cấp độ 5",
           "Cấp độ 2"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Cấp độ 5 là cấp độ cao nhất, hệ thống tự động đưa ra các hành động khắc phục và sửa chữa sự cố mà không cần con người can thiệp."
       },
       {
@@ -910,7 +898,7 @@
           "Loại bỏ hoàn toàn không gian danh nghĩa Network Namespace",
           "Bắt buộc máy chủ NameNode phải ghi lại toàn bộ nhật ký ứng dụng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "IaC chuyển dịch việc quản trị hạ tầng phần cứng sang quản lý bằng mã nguồn tệp văn bản cấu hình phần mềm độc lập thiết bị."
       },
       {
@@ -923,7 +911,7 @@
           "Sử dụng thuật toán băm khóa để phân phối các khối dữ liệu HDFS",
           "Sử dụng tương tác luồng dữ liệu liên tục qua giao thức gRPC"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Mô hình Đẩy (Push-based) thực hiện đẩy trực tiếp các tệp cấu hình và lệnh từ máy chủ quản trị trung tâm xuống thiết bị."
       },
       {
@@ -936,20 +924,20 @@
           "Tự động tăng tốc độ xử lý gói tin của card mạng thông minh Smart NIC",
           "Cho phép các container Docker chạy trực tiếp trong vùng Ring -1"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Mô hình Kéo (Pull-based) giảm tải cho máy chủ điều khiển trung tâm nhờ cơ chế các tác nhân vệ tinh chủ động kéo tệp cấu hình."
       },
       {
         id: 61,
         part: "part3",
-        q: "Đơn vị triển khai cơ bản 'Pod' trong cụm Kubernetes (K8s) chứa đặc tính mạng nội bộ nào?",
+        q: "ĐnH vị triển khai cơ bản 'Pod' trong cụm Kubernetes (K8s) chứa đặc tính mạng nội bộ nào?",
         options: [
           "Mỗi container bên trong Pod được cấp một địa chỉ IP vật lý riêng",
           "Các container bên trong Pod chia sẻ chung một địa chỉ IP ảo duy nhất và giao tiếp với nhau qua giao diện mạng localhost",
           "Loại bỏ hoàn toàn việc sử dụng bảng định tuyến mạng ảo hóa VXLAN",
           "Bắt buộc phải sử dụng card mạng thông minh Smart NIC gánh vác tải"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Các container trong cùng một Pod của Kubernetes chia sẻ chung không gian danh nghĩa mạng (IP ảo) và liên lạc qua localhost."
       },
       {
@@ -962,7 +950,7 @@
           "Chỉ được thực thi trên máy chủ điều khiển trung tâm Master Node",
           "Tự động kết nối đĩa khối SAN vật lý vào hệ thống tệp dùng chung"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Init Containers chạy trước để chuẩn bị môi trường, kiểm tra điều kiện tệp tin và bắt buộc phải kết thúc thành công trước bản chính."
       },
       {
@@ -973,9 +961,9 @@
           "Lưu trữ toàn bộ trạng thái cấu hình khóa-giá trị của hệ thống",
           "Là cổng giao tiếp trung tâm duy nhất của Control Plane, tiếp nhận và xử lý mọi yêu cầu cấu hình bằng REST/HTTP từ người dùng và nút",
           "Chịu trách nhiệm trực tiếp trong việc phân chia tệp tin đầu vào",
-          "Cấu hình các luật chuyển tiếp gói tin mạng bằng lệnh iptables"
+          "Cấu hình các luật chuyển tiếp mạng ảo bằng cấu trúc iptables"
         ],
-        answer: 1,
+        answer: 2,
         explain: "API Server là trọng tâm kết nối của Kubernetes Control Plane, tiếp nhận mọi lệnh điều phối bằng giao thức mở REST/HTTP."
       },
       {
@@ -988,7 +976,7 @@
           "Kho lưu trữ trạng thái cụm dựa trên etcd",
           "Tác vụ nền Kubelet trên các máy chủ vệ tinh"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Scheduler theo dõi các Pod mới tạo và áp dụng thuật toán lọc, chấm điểm nút để phân phối Pod đến Worker Node tối ưu."
       },
       {
@@ -1001,7 +989,7 @@
           "Tự động cân bằng tải lưu lượng mạng hướng Bắc-Nam của Pod",
           "Xóa bỏ các trang bộ nhớ RAM bị biến động trong Live Migration"
         ],
-        answer: 1,
+        answer: 2,
         explain: "etcd là kho lưu trữ dữ liệu phân tán khóa-giá trị cực kỳ nhất quán, lưu giữ toàn bộ dữ liệu cấu hình thực tế của cụm K8s."
       },
       {
@@ -1014,8 +1002,8 @@
           "Thực hiện thuật toán đồng thuận Raft để đồng bộ hóa siêu dữ liệu",
           "Sao lưu toàn bộ đĩa cứng ảo hóa lên hệ thống tệp tệp tin HDFS"
         ],
-        answer: 1,
-        explain: "Kubelet chạy trên từng Worker Node làm tác nhân liên lạc với Master, trực tiếp ra lệnh cho container runtime chạy container."
+        answer: 2,
+        explain: "Kubelet chạy trên từng Worker Node làm tác nhân liên lạc with Master, trực tiếp ra lệnh cho container runtime chạy container."
       },
       {
         id: 67,
@@ -1027,20 +1015,20 @@
           "Giải phóng tài nguyên xử lý gói tin cho card mạng Smart NIC",
           "Kiểm tra tính chính xác của mã nguồn đặc tả cấu hình IaC"
         ],
-        answer: 1,
+        answer: 2,
         explain: "kube-proxy chịu trách nhiệm cấu hình luật định tuyến mạng ảo nội bộ Worker thông qua iptables để chuyển gói tin đến đúng Pod."
       },
       {
         id: 68,
         part: "part3",
-        q: "Tính năng tự sửa lỗi (Self-healing) của điều phối Kubernetes hoạt động theo cơ chế nào?",
+        q: "Cơ chế tự sửa lỗi (Self-healing) của điều phối Kubernetes hoạt động theo cơ chế nào?",
         options: [
           "Tự động sửa lỗi cú pháp mã nguồn lập trình cho nhà phát triển",
           "Theo dõi tình trạng các container, tự động khởi động lại container bị lỗi và thay thế Pod khi nút Worker không phản hồi",
           "Tự động sửa chữa phần cứng đĩa đệm bị hỏng vật lý bằng sợi quang",
           "Chuyển đổi gói tin mạng Ethernet lớp 2 trực tiếp lên lớp 3"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Tính năng tự sửa lỗi dựa trên bộ điều khiển kiểm tra vòng lặp, tự động tạo lại Pod mới khi phát hiện hỏng hóc hay lỗi kết nối."
       },
       {
@@ -1053,7 +1041,7 @@
           "Nhằm phục vụ cho việc tính toán song vị trí của NameNode",
           "Để triệt tiêu hoàn toàn luồng giao thông mạng Đông-Tây nội bộ"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Tách cấu hình và Secrets (như ConfigMap) giúp ứng dụng linh hoạt thay đổi tham số môi trường mà không cần đóng gói lại tệp ảnh."
       },
       {
@@ -1066,7 +1054,7 @@
           "Tự động nâng cấp hệ điều hành máy chủ vật lý không cần khởi động",
           "Biên dịch lại tệp tin nhị phân bằng ngôn ngữ toán học hình thức"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Rolling Updates cập nhật tuần tự giúp ứng dụng đám mây thay đổi phiên bản phần mềm mượt mà, đạt tỷ lệ gián đoạn bằng không."
       },
       {
@@ -1079,7 +1067,7 @@
           "Định cấu hình các quy tắc mạng ảo dựa trên giao thức OpenFlow",
           "Lưu trữ siêu dữ liệu ánh xạ tệp tin khối của hệ thống"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Container Runtime là tầng thực thi cuối cùng (như Docker, containerd) chịu trách nhiệm khởi chạy container theo chỉ thị."
       },
       {
@@ -1092,7 +1080,7 @@
           "Để tạo ra mạng đĩa ảo dùng chung hướng khối qua mạng Ethernet",
           "Để biên dịch mã nguồn cấu hình IaC sang đặc tả khai báo P4"
         ],
-        answer: 1,
+        answer: 2,
         explain: "DaemonSet đảm bảo mỗi Worker Node luôn chạy một thực thể Pod nền cố định, lý tưởng cho tác vụ thu thập log hệ thống hay giám sát nút."
       },
       {
@@ -1102,10 +1090,10 @@
         options: [
           "Tự động mã hóa tệp tin nhị phân theo thời gian thực",
           "Cho phép thiết lập lịch trình khởi tạo và chạy các tác vụ Pod tự động định kỳ theo thời gian quy định sẵn",
-          "Theo dõi lượng điện năng tiêu thụ của luồng giao thông mạng Bắc-Nam",
+          "Theo dõi lượng điện năng tiêuthu của luồng giao thông mạng Bắc-Nam",
           "Tự động chuyển đổi đĩa cứng ảo hóa từ dạng khối sang dạng đối tượng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "CronJob kế thừa cú pháp cron của Unix giúp lập lịch trình chạy tự động định kỳ các tác vụ lưu trữ, tính toán theo thời gian cố định."
       },
       {
@@ -1118,8 +1106,8 @@
           "Bắt buộc phải cài đặt trên các siêu máy tính đắt tiền",
           "Không tương thích với hệ thống mạng sử dụng card Smart NIC"
         ],
-        answer: 1,
-        explain: "K8s nguyên bản tập trung vào điều phối tài nguyên container, không chứa sẵn hệ thống thu thập log hay biểu đồ số liệu tập trung."
+        answer: 2,
+        explain: "Kubernetes là công cụ điều phối độc lập với ứng dụng, không chứa sẵn các cơ chế lưu trữ nhật ký log tập trung hoặc thu thập số liệu chi tiết."
       },
       {
         id: 75,
@@ -1131,11 +1119,10 @@
           "Xóa bỏ các gói tin bị lỗi định tuyến trên thiết bị chuyển mạch Leaf",
           "Tự động dịch chuyển tệp tin từ vùng nhớ RAM sang bộ nhớ đệm đĩa cứng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Garbage Collection dọn dẹp các tài nguyên mồ côi hay Pod đã chết để giải phóng không gian etcd và tài nguyên tính toán của cụm."
       },
 
-      /* STREAMING_CHUNK: Tạo lập dữ liệu cho Phần IV - Mô Hình Lập Trình Đám Mây... */
       // === PHẦN IV: MÔ HÌNH LẬP TRÌNH ĐÁM MÂY (CÂU 76 - 105) ===
       {
         id: 76,
@@ -1147,7 +1134,7 @@
           "Cấu hình các bảng định tuyến gói tin trên thiết bị chuyển mạch",
           "Kiểm tra tính nhất quán toán học hình thức của dữ liệu lớn"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Tác vụ Map đọc mảnh dữ liệu đầu vào để băm, trích xuất cấu trúc và phát ra các cặp khóa-giá trị trung gian."
       },
       {
@@ -1160,7 +1147,7 @@
           "Đóng gói gói tin Ethernet lớp 2 vào gói tin IP lớp 3",
           "Đồng bộ hóa trạng thái thanh ghi bộ xử lý trong Live Migration"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Shuffle là cầu nối quan trọng nhóm các khóa trùng nhau từ các mappers, định tuyến và chuyển tiếp đến các reducers song song."
       },
       {
@@ -1173,7 +1160,7 @@
           "Cấu hình mạng định nghĩa bằng phần mềm SDN trung tâm",
           "Kiểm thử tự động mã nguồn các ứng dụng không máy chủ"
         ],
-        answer: 1,
+        answer: 2,
         explain: "MapReduce lý tưởng cho tác vụ phân tích dữ liệu lớn hồi cứu (Retrospective) quy mô khổng lồ có khả năng chia nhỏ tác vụ song song."
       },
       {
@@ -1186,7 +1173,7 @@
           "Cấu hình định tuyến luật mạng nội bộ bằng lệnh mạng iptables",
           "Thực thi chạy trực tiếp các container từ ảnh đóng gói"
         ],
-        answer: 1,
+        answer: 2,
         explain: "NameNode giữ toàn bộ cấu trúc cây thư mục tệp tin và vị trí định danh khối dữ liệu trên các DataNode vệ tinh."
       },
       {
@@ -1199,7 +1186,7 @@
           "10GB",
           "512 bytes"
         ],
-        answer: 1,
+        answer: 2,
         explain: "HDFS sử dụng kích thước khối rất lớn (Mặc định 128MB) để giảm kích thước lưu trữ siêu dữ liệu trên RAM của NameNode."
       },
       {
@@ -1212,7 +1199,7 @@
           "Vì mạng ảo VXLAN không cho phép truyền tải gói tin nhỏ",
           "Do container Docker chỉ đọc không cho phép ghi tệp nhỏ"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Mỗi tệp hay khối chiếm khoảng 150 byte trên RAM của NameNode, quá nhiều tệp nhỏ sẽ vắt kiệt tài nguyên RAM của NameNode."
       },
       {
@@ -1225,7 +1212,7 @@
           "Xóa bỏ các điểm nghẽn của luồng giao thông mạng hướng Bắc-Nam",
           "Tự động nhân bản tệp ảnh container ra thành 3 phiên bản khác nhau"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Colocation đưa tính toán đến gần dữ liệu, triệt tiêu chi phí truyền tải khối dữ liệu lớn qua hạ tầng mạng trung tâm dữ liệu."
       },
       {
@@ -1238,7 +1225,7 @@
           "Microservices bắt buộc mọi dịch vụ phải dùng chung một cơ sở dữ liệu",
           "Microservices yêu cầu hệ điều hành máy chủ phải chạy cận ảo hóa"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Microservices chia tách mã nguồn thành ứng dụng nhỏ cô lập ngữ cảnh, giúp tăng tốc quy trình phát triển và co giãn độc lập."
       },
       {
@@ -1251,7 +1238,7 @@
           "Do tệp cấu hình IaC bị lỗi cú pháp định nghĩa mạng",
           "Do container runtime sử dụng không gian danh nghĩa Mount Namespace bị lỗi"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Cascading lỗi xảy ra khi các microservices gọi nhau bất đồng bộ mà không có cơ chế ngắt mạch (Circuit breaker) bảo vệ."
       },
       {
@@ -1264,7 +1251,7 @@
           "Thay thế vai trò quản lý siêu dữ liệu định tuyến của etcd",
           "Tự động nhân bản các khối dữ liệu hướng đối tượng qua giao thức HTTP"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Service Mesh sử dụng mô hình sidecar proxy để gánh vác các tác vụ bảo mật, định tuyến gói tin thông minh độc lập mã nguồn dịch vụ."
       },
       {
@@ -1277,7 +1264,7 @@
           "Loại bỏ yêu cầu sử dụng các bộ chuyển mạch Leaf-Spine mạng nội bộ",
           "Tự động vá lỗi logic lập trình bằng vòng lặp tự phục hồi"
         ],
-        answer: 1,
+        answer: 2,
         explain: "gRPC sử dụng HTTP/2 kết hợp định dạng nhị phân Protocol Buffers tối ưu hóa thông lượng và độ trễ cho luồng giao thông Đông-Tây."
       },
       {
@@ -1290,7 +1277,7 @@
           "Chạy tuần tự các chỉ thị mệnh lệnh của tệp cấu hình Dockerfile",
           "Tự động đồng bộ hóa siêu dữ liệu ánh xạ tệp đĩa từ xa"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Vòng lặp kiểm soát (Control Loop) liên tục đo đạc trạng thái thực tế để so khớp đồng bộ với ý định khai báo (Declarative)."
       },
       {
@@ -1303,7 +1290,7 @@
           "Cấu hình các luật chuyển tiếp mạng ảo bằng cấu trúc iptables",
           "Xóa bỏ đĩa cứng khối ảo hóa SAN khi container dừng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Informer giảm tải cho API Server bằng cách duy trì bộ đệm cục bộ và theo dõi sự thay đổi trạng thái hướng sự kiện."
       },
       {
@@ -1316,7 +1303,7 @@
           "Loại bỏ hoàn toàn vai trò quản lý tài nguyên của bộ điều phối Kubernetes",
           "Tự động tăng tốc hiệu năng xử lý của card mạng thông minh Smart NIC"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Mô hình Serverless mang lại lợi ích tài chính tối đa nhờ cơ chế co giãn về không, triệt tiêu hoàn toàn chi phí thuê máy chủ nhàn rỗi."
       },
       {
@@ -1329,7 +1316,7 @@
           "Không tương thích với các ứng dụng viết bằng ngôn ngữ Java",
           "Làm bùng nổ số lượng bản sao dữ liệu của hệ thống tệp HDFS"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Cold Start xảy ra khi yêu cầu mới đến trúng lúc không có container sẵn sàng, khiến hệ thống mất thời gian tạo lập môi trường ảo."
       },
       {
@@ -1340,9 +1327,9 @@
           "Tách biệt hoàn toàn trách nhiệm của đội ngũ lập trình và đội ngũ vận hành",
           "Phá bỏ các bức tường ngăn cách, tích hợp đội ngũ Phát triển (Dev), QA (Kiểm thử) và Vận hành (Ops) vào một chu trình hợp tác tự động liên tục",
           "Bắt buộc ứng dụng phải cài đặt trên các đĩa cứng ảo hóa SAN",
-          "Sử dụng đặc tả toán học hình thức để thay thế ngôn ngữ lập trình"
+          "Sử dụng đặc tả toán học hình thức để thay thế ngôn ngữ trình duyệt"
         ],
-        answer: 1,
+        answer: 2,
         explain: "DevOps thúc đẩy văn hóa hợp tác liên tục và tự động hóa hạ tầng để tăng tốc vòng đời phát hành phần mềm."
       },
       {
@@ -1355,7 +1342,7 @@
           "Đóng gói toàn bộ cơ sở dữ liệu hệ thống thành đĩa khối",
           "Di trú nóng máy ảo đang hoạt động sang trung tâm dữ liệu khác"
         ],
-        answer: 1,
+        answer: 2,
         explain: "CI tự động hóa quy trình Build và Test ngay khi mã nguồn thay đổi, đảm bảo các lỗi logic được phát hiện tức thì."
       },
       {
@@ -1381,7 +1368,7 @@
           "Sử dụng thuật toán đồng thuận Raft để khóa phân vùng ổ đĩa",
           "Tự động ngắt kết nối mạng của card mạng thông minh Smart NIC"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Canary Deployment hoạt động như 'chim hoàng yến trong mỏ than', dùng tải nhỏ thực tế làm bộ đo lường cảnh báo lỗi sớm."
       },
       {
@@ -1394,7 +1381,7 @@
           "Sử dụng máy chủ NameNode để đồng bộ hóa tệp tin nhị phân",
           "Loại bỏ hoàn toàn không gian danh nghĩa Mount Namespace"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Blue/Green Deployment triệt tiêu downtime và cho phép hoán đổi, đảo ngược (Rollback) phiên bản tức thì nhờ hai hạ tầng chạy song song."
       },
       {
@@ -1407,7 +1394,7 @@
           "Vì nó tương thích tốt hơn với kiến trúc lưu trữ hướng khối",
           "Do bộ điều khiển trung tâm etcd tự động xử lý gói tin luồng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Data Streaming qua một kết nối HTTP/2 duy nhất giúp triệt tiêu độ trễ bắt tay (Handshake) của tương tác yêu cầu đáp ứng truyền thống."
       },
       {
@@ -1420,7 +1407,7 @@
           "Định cấu hình định tuyến gói tin mạng ảo dựa trên giao thức OpenFlow",
           "Tính toán chu kỳ nhân bản khối dữ liệu của tệp tệp tin HDFS"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Workqueue hoạt động như bộ đệm trung gian điều hòa tốc độ xử lý sự kiện giữa Informer và các luồng Worker đồng bộ."
       },
       {
@@ -1433,7 +1420,7 @@
           "Khi đĩa cứng khối ảo hóa SAN bị mất kết nối mạng sợi quang",
           "Khi container runtime bị xung đột không gian danh nghĩa PID"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Hiện tượng dao động xảy ra do hệ thống phản ứng quá đà trước hiện tượng trễ (Hysteresis), dẫn đến co giãn thừa thãi liên tục lãng phí."
       },
       {
@@ -1446,7 +1433,7 @@
           "Thời gian để bộ chuyển mạch Leaf cập nhật bảng định tuyến luồng",
           "Thời gian chu kỳ nhân bản của khối dữ liệu hệ thống tệp HDFS"
         ],
-        answer: 1,
+        answer: 2,
         explain: "ResyncPeriod là tham số cấu hình an toàn buộc bộ điều khiển phải quét lại toàn bộ tài nguyên định kỳ để tránh bất đồng bộ tiềm ẩn."
       },
       {
@@ -1459,7 +1446,7 @@
           "Vì biến toàn cục gây nghẽn băng thông luồng giao thông Đông-Tây của Pod",
           "Vì API Server không chấp nhận các tệp tin chứa biến toàn cục"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Tính chất tạm thời (Ephemeral) của Serverless đòi hỏi thiết kế phi trạng thái, dữ liệu lưu cục bộ trong RAM/Biến sẽ bốc hơi khi container tắt."
       },
       {
@@ -1472,7 +1459,7 @@
           "Xóa bỏ hoàn toàn tầng chuyển tiếp dữ liệu của thiết bị switch mạng",
           "Sử dụng quy trình DevOps Blue/Green để kiểm thử dữ liệu khối"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Triết lý đưa tính toán đến gần dữ liệu giúp MapReduce/Hadoop xử lý dữ liệu lớn hiệu quả mà không làm nghẽn hạ tầng mạng mạng."
       },
       {
@@ -1485,7 +1472,7 @@
           "Định dạng khối đĩa cứng nguyên bản không có siêu dữ liệu",
           "Định dạng mã máy nhị phân của đặc tả toán học hình thức"
         ],
-        answer: 1,
+        answer: 2,
         explain: "REST/JSON sử dụng định dạng văn bản (Text-based) trực quan nhưng tốn tài nguyên tuần tự hóa (Serialization) hơn định dạng nhị phân."
       },
       {
@@ -1498,8 +1485,8 @@
           "Tự động tích hợp đĩa khối SAN từ xa vào mạng tệp dùng chung NAS",
           "Xóa bỏ không gian danh nghĩa Network Namespace của container"
         ],
-        answer: 1,
-        explain: "CRD biến Kubernetes thành một nền tảng điều phối vạn năng, cho phép người dùng mở rộng API để điều khiển bất kỳ thực thể ảo/thực nào."
+        answer: 2,
+        explain: "Custom Resource Definition (CRD) biến Kubernetes thành một nền tảng điều phối vạn năng, cho phép người dùng mở rộng API để điều khiển bất kỳ thực thể ảo/thực nào."
       },
       {
         id: 104,
@@ -1511,7 +1498,7 @@
           "Tự động nâng cấp hệ điều hành máy chủ vật lý không cần tắt nguồn",
           "Cấu hình các bảng định tuyến gói tin trên bộ chuyển mạch Leaf"
         ],
-        answer: 1,
+        answer: 2,
         explain: "CI hướng tới việc xây dựng vòng phản hồi nhanh (Fast feedback), đảm bảo mọi lỗi tích hợp được xử lý ngay ở giai đoạn đầu phát triển."
       },
       {
@@ -1524,7 +1511,7 @@
           "Vì nó cho phép chạy ứng dụng trực tiếp trên bộ xử lý Smart NIC",
           "Nhờ khả năng đóng gói tệp tin nhị phân thành ảnh Docker cố định"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Serverless giải quyết triệt để bài toán lãng phí hạ tầng nhờ tính chất co giãn động bám sát đường cong lưu lượng thực tế của người dùng."
       },
 
@@ -1539,7 +1526,7 @@
           "Không tương thích với các ứng dụng viết bằng ngôn ngữ lập trình C++",
           "Yêu cầu bắt buộc hệ điều hành máy chủ phải chạy cận ảo hóa"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Edge Computing giải quyết nhược điểm khoảng cách địa lý của đám mây bằng cách đưa tài nguyên về sát thiết bị biên đầu cuối để giảm độ trễ mạng."
       },
       {
@@ -1552,7 +1539,7 @@
           "Bắt buộc sử dụng các bộ lý Smart NIC để xử lý cơ sở dữ liệu",
           "Đóng gói gói tin Ethernet lớp 2 trực tiếp lên lớp 3 bằng phần mềm"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Fog Hierarchy thiết lập các bộ đệm đa cấp trung gian giúp đáp ứng tính toán thời gian thực tại chỗ mà không cần đẩy luồng về mây trung tâm."
       },
       {
@@ -1565,7 +1552,7 @@
           "Mô hình băm dữ liệu khóa-giá trị do máy chủ NameNode điều khiển",
           "Chuỗi các container Docker chạy mã nguồn phi trạng thái"
         ],
-        answer: 1,
+        answer: 2,
         explain: "DDS Databus cung cấp mô hình Publish-Subscribe phi tập trung, cho phép thiết bị biên và ứng dụng chia sẻ dữ liệu thời gian thực độc lập vị trí."
       },
       {
@@ -1578,7 +1565,7 @@
           "Tự động tăng thông lượng truyền dữ liệu hướng Bắc-Nam của mây",
           "Đóng gói tệp tin nhị phân thành các container Docker chỉ đọc"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Gateways tại tầng Fog lọc dữ liệu thô công nghiệp biên, ngăn chặn việc đẩy rác dữ liệu làm nghẽn băng thông mạng đường trục đám mây."
       },
       {
@@ -1591,7 +1578,7 @@
           "Bắt buộc ứng dụng phải mã hóa dữ liệu khối bằng thuật toán P4",
           "Loại bỏ hoàn toàn hệ thống kiểm toán tài khoản đặc quyền PAM"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Zero Trust loại bỏ ranh giới mạng tin cậy pháo đài truyền thống, buộc liên tục xác thực định danh thực thể và thiết bị truy cập."
       },
       {
@@ -1604,7 +1591,7 @@
           "Loại bỏ yêu cầu sử dụng mạng ảo VXLAN trong trung tâm dữ liệu",
           "Tự động nhân bản siêu dữ liệu tệp tin lên máy chủ NameNode"
         ],
-        answer: 1,
+        answer: 2,
         explain: "IdM/SSO cân bằng giữa trải nghiệm người dùng và an toàn bảo mật, cấp token kỹ thuật số mã hóa cho chuỗi gọi microservices."
       },
       {
@@ -1617,7 +1604,7 @@
           "Giải phóng tài nguyên mã hóa cho card mạng thông minh Smart NIC",
           "Kiểm tra tính nhất quán toán học của đặc tả cấu hình IaC"
         ],
-        answer: 1,
+        answer: 2,
         explain: "PAM bảo vệ các tài khoản Admin/Superuser tối cao - mục tiêu hàng đầu của hacker - bằng cách giới hạn quyền hạn và lưu vết kiểm toán."
       },
       {
@@ -1630,7 +1617,7 @@
           "Tự động chạy các thuật toán Map song vị trí trên đĩa lưu trữ",
           "Loại bỏ hoàn toàn nhu cầu cấu hình tường lửa bằng phần mềm"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Workflow Security gắn chặt chính sách bảo mật vào thực thể dữ liệu, đảm bảo an toàn xuyên suốt hành trình di chuyển luồng dữ liệu."
       },
       {
@@ -1643,7 +1630,7 @@
           "Do NameNode không thực hiện nhân bản khối dữ liệu HDFS",
           "Do container runtime sử dụng không gian danh nghĩa PID bị xung đột"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Kênh bên (Side Channel) là rủi ro bảo mật cấp thấp khi kẻ địch đo đạc tài nguyên vật lý chung (như bộ đệm CPU) để suy đoán khóa mã hóa."
       },
       {
@@ -1656,7 +1643,7 @@
           "Vì hệ điều hành máy chủ không cho phép chạy các kịch bản kiểm thử",
           "Do NameNode bắt buộc phải lưu trữ siêu dữ liệu kiểm thử trên RAM"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Hệ thống phân tán đám mây có không gian trạng thái bùng nổ do độ trễ mạng ngẫu nhiên, khiến kiểm thử thông thường luôn bỏ sót lỗi góc."
       },
       {
@@ -1669,7 +1656,7 @@
           "Mô hình định tuyến luồng dữ liệu bằng cấu trúc thiết bị switch Leaf",
           "Mô hình cấu trúc đĩa khối từ xa kết hợp mạng tệp dùng chung"
         ],
-        answer: 1,
+        answer: 2,
         explain: "TLA+ mô hình hóa hệ thống bằng các biểu thức toán học xác định trạng thái toàn cục và kiểm định logic hành động thời gian."
       },
       {
@@ -1682,7 +1669,7 @@
           "Để quản lý hạn ngạch tài nguyên phần cứng của tính năng cgroups",
           "Để đóng gói gói tin Ethernet lớp 2 trực tiếp lên lớp 3 mạng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "PlusCal giảm độ khó tiếp cận của kiểm định hình thức bằng cách cho kỹ sư viết mã dạng giả thuật toán rồi dịch tự động sang toán học TLA+."
       },
       {
@@ -1695,7 +1682,7 @@
           "Bằng cách ép buộc mọi microservice phải dùng chung đĩa khối SAN",
           "Xóa bỏ hoàn toàn không gian danh nghĩa Network Namespace của container"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Mô hình đồ thị định hướng trực quan hóa chuỗi gọi liên kết microservices, giúp thuật toán đồ thị quét tìm ra vòng lặp bế tắc."
       },
       {
@@ -1704,11 +1691,11 @@
         q: "Lỗi 'Bế tắc hệ thống' (Deadlock) trong chuỗi tương tác microservices bất đồng bộ có đặc điểm nguy hiểm nào?",
         options: [
           "Luôn làm hỏng phần cứng đĩa đệm thể rắn SSD vật lý",
-          "Có thể tiềm ẩn chạy bình thường khi nâng cấp từng dịch vụ lẻ, nhưng sẽ bùng phát gây đóng băng toàn bộ hệ thống khi tất cả dịch vụ khởi động lại cùng lúc",
+          "Can tiềm ẩn chạy bình thường khi nâng cấp từng dịch vụ lẻ, nhưng sẽ bùng phát gây đóng băng toàn bộ hệ thống khi tất cả dịch vụ khởi động lại cùng lúc",
           "Làm tăng độ trễ của luồng giao thông mạng hướng Bắc-Nam của mây",
           "Khiến tiến trình nền 'dockerd' không thể giao tiếp được với container"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Lỗi bế tắc phân tán cực kỳ nguy hiểm vì nó trốn thoát khỏi kiểm thử mô-đun lẻ, chỉ bùng phát khi gặp điều kiện đồng thời quy mô lớn."
       },
       {
@@ -1721,7 +1708,7 @@
           "Biểu thị một hằng số cố định không thể thay đổi của đặc tả",
           "Biểu thị một hàm băm định hướng của thuật toán đồng thuận"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Dấu nháy đơn (Prime) là quy ước toán học của TLA+ để biểu diễn giá trị của biến số ở trạng thái kế tiếp sau khi dịch chuyển."
       }
     ];
@@ -1809,16 +1796,15 @@
       document.getElementById("accuracy-bar").style.width = `${accuracy}%`;
     }
 
-    // Hàm kết xuất danh sách câu hỏi trắc nghiệm ra DOM dạng Lộ trình dọc dòng chảy phẳng hóa
+    // Hàm kết xuất danh sách câu hỏi trắc nghiệm ra DOM
     function renderQuestions() {
       const area = document.getElementById("questions-area");
       area.innerHTML = "";
 
-      currentQuestions.forEach((q, idx) => {
+      currentQuestions.forEach((q) => {
         const qCard = document.createElement("div");
         qCard.className = "p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4 transition-all duration-200 hover:border-indigo-200 dark:hover:border-indigo-950";
         
-        // Tạo tiêu đề câu hỏi kèm số thứ tự trực quan
         qCard.innerHTML = `
           <div class="flex items-start space-x-3">
             <span class="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-mono font-bold text-xs rounded-md mt-0.5">Câu ${q.id}</span>
@@ -1833,41 +1819,37 @@
 
         area.appendChild(qCard);
 
-        // Nạp danh sách 4 lựa chọn (A, B, C, D) vào hộp tùy chọn của câu hỏi
         const optionsBox = document.getElementById(`options-box-${q.id}`);
         const prefixes = ["A", "B", "C", "D"];
 
         q.options.forEach((opt, oIdx) => {
           const optBtn = document.createElement("button");
-          optBtn.className = "w-full text-left px-4 py-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 hover:bg-slate-100 dark:hover:bg-slate-950 rounded-xl text-xs flex items-start space-x-3 transition-colors duration-150 text-slate-700 dark:text-slate-300 leading-relaxed ";
+          // Sửa lỗi: Cấu hình lại toàn bộ hệ thống class, bổ sung cursor-pointer để hiển thị nút bấm được
+          optBtn.className = "w-full text-left px-4 py-2.5 border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 hover:bg-slate-100 dark:hover:bg-slate-950/40 rounded-xl text-xs flex items-start space-x-3 transition-colors duration-150 text-slate-700 dark:text-slate-300 leading-relaxed cursor-pointer";
           
           optBtn.innerHTML = `
             <span class="font-mono font-bold text-indigo-500 shrink-0">${prefixes[oIdx]}.</span>
             <span>${opt}</span>
           `;
 
-          // Kiểm tra xem câu này trong lịch sử làm bài người dùng đã chọn chưa để kết xuất màu sắc Đúng/Sai phù hợp
           const savedAns = userAnswers[q.id];
           if (savedAns !== undefined) {
-            // Đã trả lời, khóa nút không cho chọn lại
             optBtn.disabled = true;
-            optBtn.classList.remove("hover:bg-slate-100", "dark:hover:bg-slate-950");
+            optBtn.classList.remove("hover:bg-slate-100", "dark:hover:bg-slate-950/40", "cursor-pointer");
+            optBtn.classList.add("cursor-default");
             
             if (oIdx === q.answer - 1) {
-              // Lựa chọn đúng hiển thị viền màu xanh lá
-              optBtn.className += "border-green-400 dark:border-green-600 bg-green-50 dark:bg-green-950/20 text-green-600 dark:text-green-400 font-semibold ";
+              optBtn.className += " border-green-500 dark:border-green-600 bg-green-50/50 dark:bg-green-950/20 text-green-600 dark:text-green-400 font-semibold";
             } else if (oIdx === savedAns) {
-              // Lựa chọn sai người dùng bấm phải hiển thị màu đỏ
-              optBtn.className += "border-red-400 dark:border-red-600 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 ";
+              optBtn.className += " border-red-500 dark:border-red-600 bg-red-50/50 dark:bg-red-950/20 text-red-600 dark:text-red-400";
             }
             
-            // Hiển thị hộp giải thích nguyên lý đám mây
             document.getElementById(`explain-box-${q.id}`).classList.remove("hidden");
           } else {
-            // Chưa trả lời, gắn sự kiện click lựa chọn đáp án
-            optBtn.addEventListener("click", () => {
+            // Sửa lỗi: Gắn trình lắng nghe click sạch sẽ, không bị xung đột class
+            optBtn.onclick = () => {
               handleOptionClick(q, oIdx);
-            });
+            };
           }
 
           optionsBox.appendChild(optBtn);
@@ -1877,9 +1859,9 @@
       updateDashboard();
     }
 
-    // Xử lý sự kiện khi người dùng bấm chọn một đáp án trắc nghiệm
     function handleOptionClick(question, selectedIndex) {
-      // Ghi nhận đáp án đã chọn để khóa trạng thái câu hỏi
+      if (userAnswers[question.id] !== undefined) return; // Bảo vệ chống kích song song
+
       userAnswers[question.id] = selectedIndex;
 
       const isCorrect = selectedIndex === question.answer - 1;
@@ -1891,7 +1873,6 @@
         showToast(`Câu ${question.id}: SAI! Hãy xem giải thích để hiểu bản chất đám mây.`);
       }
 
-      // Vẽ lại danh sách câu hỏi để kích hoạt trạng thái màu sắc và hộp giải thích
       renderQuestions();
     }
 
@@ -1909,5 +1890,3 @@
   </script>
 </body>
 </html>
-
-
